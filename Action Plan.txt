@@ -1,0 +1,84 @@
+🔹 Plan de travail sur 7 jours
+Jour 1 : Conception & préparation
+Écrire le message descriptif du programme (présentation + auteurs).
+
+Définir les structures dans GuyMaito.h :
+
+Compte (numéro, solde, type, propriétaire, date, état, mouvements).
+
+Date (jour, mois, année).
+
+Ajouter les prototypes de fonctions dans GuyMaito.h.
+
+Préparer le squelette du menu (liste des options).
+
+Jour 2 : Authentification & menu principal
+Créer une fonction login() pour gérer l’identification (nom d’utilisateur + mot de passe).
+
+Créer une fonction menu() qui affiche toutes les options (1 à 18 + 0 pour quitter).
+
+Dans projet.c, mettre main() qui appelle login() puis menu().
+
+Jour 3 : Création et gestion des comptes
+Fonction creerCompte() → saisie des infos d’un compte et ajout dans le tableau.
+
+Fonction supprimerCompte() → suppression d’un compte par numéro.
+
+Fonction modifierCompte() → modification des infos d’un compte existant.
+
+Stocker les comptes dans un tableau dynamique de taille max 5000.
+
+Jour 4 : Opérations financières
+Fonction depot() → ajoute un montant au solde si compte actif.
+
+Fonction retrait() → retire un montant si compte actif et solde suffisant.
+
+Fonction consulterSolde() → affiche le solde et incrémente le compteur de consultations.
+
+Vérifier les conditions (compte actif, solde suffisant).
+
+Jour 5 : Gestion des états
+Fonction bloquerCompte() → change l’état en bloqué.
+
+Fonction activerCompte() → change l’état en actif.
+
+Vérifier que les opérations ne sont possibles que si actif.
+
+Jour 6 : Statistiques et situations
+Fonctions pour afficher :
+
+Situation d’un compte (nombre de dépôts, retraits, consultations).
+
+Situation globale (total dépôts, retraits, consultations).
+
+Situation globale des mouvements (tout regroupé).
+
+Jour 7 : Listes et finalisation
+Fonctions pour afficher :
+
+Liste des comptes créés à une date donnée.
+
+Liste des comptes créés entre deux dates.
+
+Liste de tous les comptes.
+
+Liste des comptes actifs.
+
+Liste des comptes bloqués.
+
+Finaliser le projet : tester toutes les options du menu, corriger les bugs, améliorer l’affichage.
+
+🔹 Résumé
+Jour 1–2 → structures, prototypes, login, menu.
+
+Jour 3–5 → gestion des comptes et opérations.
+
+Jour 6–7 → statistiques, listes, finalisation.
+
+Organisation en trois fichiers :
+
+GuyMaito.h → structures + prototypes.
+
+def.c → définitions des fonctions.
+
+projet.c → main() + logique du menu.
