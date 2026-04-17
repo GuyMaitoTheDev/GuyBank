@@ -10,19 +10,22 @@
 
 #define MAX_COMPTES 5000
 
-    typedef struct {
+    typedef struct 
+    {
         char nom[10];
         char prenom[25];
         char adresse[15];
     } infoC;
 
-    typedef struct {
+    typedef struct 
+    {
         int day;
         int mois;
         int year;
     } date;
 
-    typedef struct {
+    typedef struct 
+    {
         int num;
         double sold;
         char type[7];

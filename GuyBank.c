@@ -3,6 +3,7 @@
 int main() 
 {
     setlocale(LC_ALL,"FR_fr.UTF8"); // gestion du français
+    
     system("color 0A"); // texte vert
 
     printf("=====================================\n");

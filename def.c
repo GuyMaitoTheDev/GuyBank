@@ -1,27 +1,37 @@
 #include "GuyMaito.h"
 
-// Connexion
-int login() {
+/***************** Connexion********************/
+int login() 
+{
     char username[20];
     char password[20];
     int i = 0;
     char ch;
 
-    while (1) {
+    while (1) 
+    {
         printf("Nom d'utilisateur:\n");
         scanf("%19s", username);
 
         printf("Mot de passe:\n");
         i = 0;
-        while (1) {
+        while (1) 
+        {
             ch = getch();
-            if (ch == 13) { // Enter
-                password[i] = '\0';
+            if (ch == 13) 
+            { 
+                password[i] = '\0'; // Enter
                 break;
-            } else if (ch == 8 && i > 0) { // Backspace
+            } 
+            
+            else if (ch == 8 && i > 0) 
+            { 
                 i--;
-                printf("\b \b");
-            } else if (i < 19) {
+                printf("\b \b"); // Backspace
+            } 
+            
+            else if (i < 19) 
+            {
                 password[i] = ch;
                 i++;
                 printf("*");
@@ -30,20 +40,26 @@ int login() {
 
         system("cls");
 
-        if (strcmp(username, "Admin") == 0 && strcmp(password, "Groupe4") == 0) {
+        if (strcmp(username, "Admin") == 0 && strcmp(password, "Groupe4") == 0)  // initialisation du login et password
+        {
             printf("Bienvenue Admin !!\n");
             return 0;
-        } else {
+        } 
+        else 
+        {
             printf("Nom d'utilisateur ou mot de passe incorrect, veuillez réessayer !!\n");
         }
     }
 }
 
-// Menu (affichage uniquement)
-void menu() {
+/*********** Affichage du menu*****************/
+
+void menu() 
+{
     int choix;
 
-    do {
+    do 
+    {
         printf("\n=========== MENU PRINCIPAL ===========\n\n");
         printf("1.  Création d’un compte\n");
         printf("2.  Effectuer un dépôt\n");
@@ -70,7 +86,8 @@ void menu() {
         scanf("%d", &choix);
         system("cls");
 
-        switch (choix) {
+        switch (choix) 
+        {
             case 0:
                 printf(">>> Fermeture de l'application ...\n");
                 Sleep(1500);
