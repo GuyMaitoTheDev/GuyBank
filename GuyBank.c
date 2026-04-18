@@ -1,5 +1,6 @@
 #include "GuyMaito.h"
 
+
 int main() 
 {
     setlocale(LC_ALL,"FR_fr.UTF8"); // gestion du français
