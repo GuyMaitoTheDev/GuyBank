@@ -1,8 +1,9 @@
 #include "GuyMaito.h"
 
+int main ()
 
-int main() 
 {
+
     setlocale(LC_ALL,"FR_fr.UTF8"); // gestion du français
     
     system("color 0A"); // texte vert
@@ -13,7 +14,10 @@ int main()
     printf("=====================================\n\n");
 
     login(); // connexion admin
-    menu();  // affichage du menu
+
+
+
+
 
     return 0;
 }

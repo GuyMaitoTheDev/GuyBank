@@ -3,42 +3,47 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 #include <windows.h>
+#include <string.h>
 #include <locale.h>
-#include <conio.h> // pour les étoiles dans le password ****
+#include <conio.h>
+#define MAX  5000
 
-#define MAX_COMPTES 5000
+typedef struct
 
-    typedef struct 
-    {
-        char nom[10];
-        char prenom[25];
-        char adresse[15];
-    } infoC;
+{
+    int jours;
+    int mois;
+    int annee;
+} date ;
 
-    typedef struct 
-    {
-        int day;
-        int mois;
-        int year;
-    } date;
 
-    typedef struct 
-    {
-        int num;
-        double sold;
-        char type[7];
-        infoC info;
-        date d_creation;
-        char etat[7];
-        int depot;
-        int retrait;
-        int consultation;
-    } Compte;
+typedef struct
+ {
+    int numero;
+    float solde;
+    char type [8];
+    char nom [15];
+    char prenom [25];
+    char adresse [30];
+    date d_creation;
+    char etat[8];
+    int depot;
+    int retrait;
+    int consultation;
 
-    // Prototypes
-    int login();
-    void menu();
+ } compte;
+
+ void login (); // cest pour la connexion
+ void menu (); // gere le menu
+
+ /*ici gere la position du curseur*/
+
+    void gotoxy (int abs , int ord);
+
+
+
+
+
 
 #endif
