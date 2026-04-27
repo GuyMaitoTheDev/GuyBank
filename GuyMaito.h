@@ -25,7 +25,7 @@ typedef struct
     char type [8];
     char nom [15];
     char prenom [25];
-    char adresse [30];
+    char adresse [30]; // cette structure gere le type compte
     date d_creation;
     char etat[8];
     int depot;
@@ -37,13 +37,8 @@ typedef struct
  void login (); // cest pour la connexion
  void menu (); // gere le menu
 
- /*ici gere la position du curseur*/
 
-    void gotoxy (int abs , int ord);
-
-
-
-
+ void creationCompte ();  // 1 creation de compte
 
 
 #endif

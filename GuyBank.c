@@ -14,6 +14,7 @@ int main ()
     printf("=====================================\n\n");
 
     login(); // connexion admin
+    menu(); // gestion du menu !!
 
 
 
