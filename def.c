@@ -1,5 +1,8 @@
 #include "GuyMaito.h"
 
+    int nombrecompte = 0; // nombre de compte cree
+    compte *tbcompte = NULL; // le tableaux des different comptes
+
 
 /**********************gestion de la connexion************************/
 
@@ -92,8 +95,7 @@ void login ()
 
 void menu()
         {
-            size_t * nombrecompte= calloc (1,sizeof(size_t)); // nombre de compte cree
-            compte *tbcompte= calloc ((*nombrecompte),sizeof(compte)); // le tableaux des different comptes
+            
 
             int choix;
         a : printf("==================== Menu principale ==================== \n\n");
@@ -130,7 +132,7 @@ void menu()
                 printf("creation de compte >>>\n");
                 Sleep(1500);
                 system("cls");
-                        // fonction creation de compte ();
+                        creationCompte ();
                 printf("retour vers le menu principale veuillez patienter !! >>>\n");
                 Sleep(1500);
                 system("cls");        
@@ -355,14 +357,71 @@ void menu()
                 goto a;   
             }
             
-            free(nombrecompte); free(tbcompte);
+            
         }
 
 /********************** 1 Creation de compte !!************************/
 
 void creationCompte ()
 {
+    nombrecompte++;
+
+    if (tbcompte == NULL) 
+    { 
+        tbcompte = calloc(1,sizeof(compte)); // Premier compte
+    } 
+
+    else 
+    {
+        tbcompte = realloc(tbcompte, nombrecompte * sizeof(compte)); // Ajout d’un nouveau compte
+    }
 
 
+    compte *compteclient = &tbcompte[nombrecompte - 1];
+
+    //nom de famille !!
+    printf("====================Veiller entrer votre nom de famille====================\n");
+    printf("NB: Les caractere spesiaux ne sont pas autoriser !!\n\n");
+    char touch;
+    for (int i = 0; i < NOM; i++) 
+    {
+    touch = getch();
+
+    if (touch == 13) 
+    { 
+        compteclient->nom[i] = '\0'; // Entrée
+        break;
+    }
+
+    else if (touch == 8) 
+    { 
+        if (i > 0) 
+        {
+            i -= 2;
+            printf("\b \b"); // Backspace
+        }
+    }
+    else {
+        // Vérification : uniquement lettres ou espace
+        if (isalpha(touch) || isspace(touch)) 
+        {
+            compteclient->nom[i] = touch;
+            printf("%c", touch);
+        } 
+
+        else 
+        {
+            // caractère interdit → on ignore
+            printf("X");
+            Sleep(0500);
+            printf("\b");
+            i--; // on recule l’index pour réécrire à la même position
+        }
+    }
+}
+
+//prenom de l'utilisateur !!
 
 }
+
+/********************** 2 Faire un depot !!************************/

@@ -7,7 +7,16 @@
 #include <string.h>
 #include <locale.h>
 #include <conio.h>
+#include <ctype.h>
+// constente de compte
 #define MAX  5000
+#define NOM 15
+#define PRENOM 25
+#define TYPE 8
+#define ADRESSE 30
+#define ETAT 8
+
+//fin constente de compte
 
 typedef struct
 
