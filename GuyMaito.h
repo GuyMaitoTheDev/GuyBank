@@ -8,6 +8,7 @@
 #include <locale.h>
 #include <conio.h>
 #include <ctype.h>
+#include <time.h>
 // constente de compte
 #define MAX  5000
 #define NOM 15
@@ -18,36 +19,47 @@
 
 //fin constente de compte
 
-typedef struct
-
+typedef struct 
 {
-    int jours;
+    int jour;
     int mois;
     int annee;
-} date ;
+    int heure;
+    int minute;
+    int seconde;
+} datetime;
 
 
 typedef struct
  {
-    int numero;
-    float solde;
-    char type [8];
+    char numero[6];
+    double solde;
+    char type [9]; // cette structure gere le type compte
     char nom [15];
     char prenom [25];
-    char adresse [30]; // cette structure gere le type compte
-    date d_creation;
-    char etat[8];
+    char adresse [31]; 
+    datetime d_creation; // gestion de la date et de l'heure des compte
+    char etat[10];
     int depot;
     int retrait;
     int consultation;
 
  } compte;
 
+ /********************Les prototype de fonction !!!********************/
+
  void login (); // cest pour la connexion
  void menu (); // gere le menu
 
-
+/************************fonction du menu ********************************/
  void creationCompte ();  // 1 creation de compte
+ void listeComptes(); // 16 Afficher tout les compte cree !!
+
+
+ /***************Fonction tips by me ************/
+ void Loading_screen ();
+ void next_stage();
+
 
 
 #endif

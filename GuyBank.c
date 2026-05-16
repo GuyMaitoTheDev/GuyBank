@@ -16,9 +16,5 @@ int main ()
     login(); // connexion admin
     menu(); // gestion du menu !!
 
-
-
-
-
     return 0;
 }

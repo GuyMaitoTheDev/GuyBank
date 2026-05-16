@@ -95,7 +95,26 @@ void login ()
 
 void menu()
         {
-            
+     /***************Menbre du groupe !!!!! ************************/  
+            printf("===================== GuyBank by: ======================\n\n");
+            Sleep(0500);
+            printf("===== 1) Kone Doyeri Ousmane Chiaka (Chef): 2301100\n");
+            Sleep(1000);
+            printf("===== 2) Amadou Diallo: 2500891\n");
+            Sleep(1000);
+            printf("===== 3) OUMOU KOULTOUMY BALDE: 2500835\n");
+            Sleep(1000);
+            printf("===== 4) Abdourahamane I Balde: 2500984\n");
+            Sleep(1000);
+            printf("===== 5) Doussou Baldé: 2500771\n");
+            Sleep(1000);
+            printf("Ceci est un projet de Bank App qui permet a un Admin X d'en faire la gestion !!\n");
+            Sleep(0500);
+            printf("Made by Groupe 4 !!!\n");
+            Loading_screen();
+            system ("cls");
+
+    /***************Fin de la description du programme !!!!! ************************/  
 
             int choix;
         a : printf("==================== Menu principale ==================== \n\n");
@@ -311,7 +330,7 @@ void menu()
                 printf("Liste de tous les compte >>>\n");
                 Sleep(1500);
                 system("cls");
-                        // fonction liste de tous les compte ();
+                        listeComptes();
                 printf("retour vers le menu principale veuillez patienter !! >>>\n");
                 Sleep(1500);
                 system("cls");        
@@ -378,9 +397,23 @@ void creationCompte ()
 
 
     compte *compteclient = &tbcompte[nombrecompte - 1];
+    strcpy(compteclient->etat, "Actif"); // les compte sont actif par defaut !!
+    //date et heure de base du compte*****************
 
+    time_t maintenant;
+    time(&maintenant); // récupère l’heure système
+
+        struct tm *infoTemps = localtime(&maintenant);
+
+    compteclient->d_creation.jour   = infoTemps->tm_mday;
+    compteclient->d_creation.mois   = infoTemps->tm_mon + 1;
+    compteclient->d_creation.annee  = infoTemps->tm_year + 1900; // remplir la structure datetime
+    compteclient->d_creation.heure  = infoTemps->tm_hour;
+    compteclient->d_creation.minute = infoTemps->tm_min;
+    compteclient->d_creation.seconde= infoTemps->tm_sec;
+printf("===============Nous somme le %02d/%02d/%d et il est: %02d:%02d:%02d=====================\n\n",compteclient->d_creation.jour,compteclient->d_creation.mois,compteclient->d_creation.annee,compteclient->d_creation.heure,compteclient->d_creation.minute,compteclient->d_creation.seconde);
     //nom de famille !!
-    printf("====================Veiller entrer votre nom de famille====================\n");
+    printf("====================Veiller entrer votre nom de famille.====================\n");
     printf("NB: Les caractere spesiaux ne sont pas autoriser !!\n\n");
     char touch;
     for (int i = 0; i < NOM; i++) 
@@ -401,7 +434,8 @@ void creationCompte ()
             printf("\b \b"); // Backspace
         }
     }
-    else {
+    else 
+    {
         // Vérification : uniquement lettres ou espace
         if (isalpha(touch) || isspace(touch)) 
         {
@@ -411,17 +445,232 @@ void creationCompte ()
 
         else 
         {
-            // caractère interdit → on ignore
+            // caractère interdit on ignore
             printf("X");
-            Sleep(0500);
-            printf("\b");
+            Sleep(0700);
+            printf("\b \b");
             i--; // on recule l’index pour réécrire à la même position
         }
     }
 }
-
+    next_stage();
 //prenom de l'utilisateur !!
+
+printf("====================Veiller entrer votre (ou vos) prenom(s).====================\n");
+    printf("NB: Les caractere spesiaux ne sont pas autoriser !!\n\n");
+    for (int i = 0; i < PRENOM; i++) 
+    {
+    touch = getch();
+
+    if (touch == 13) 
+    { 
+        compteclient->prenom[i] = '\0'; // Entrée
+        break;
+    }
+
+    else if (touch == 8) 
+    { 
+        if (i > 0) 
+        {
+            i -= 2;
+            printf("\b \b"); // Backspace
+        }
+    }
+    else {
+        // Vérification : uniquement lettres ou espace
+        if (isalpha(touch) || isspace(touch)) 
+        {
+            compteclient->prenom[i] = touch;
+            printf("%c", touch);
+        } 
+
+        else 
+        {
+            // caractère interdit on ignore
+            printf("X");
+            Sleep(0700);
+            printf("\b \b");
+            i--; // on recule l’index pour réécrire à la même position
+        }
+    }
+}
+next_stage();
+
+        //Numero du compte ******************
+printf("====================Votre Numero de compte est le suivant !!.====================\n\n");
+printf("NB: Ce numero est unique et vous est atribuer automatiquement a la creation du compte.\nMerci de bien le note!!\n\n");
+sprintf(compteclient->numero, "A%04d", nombrecompte); // format du num de compte
+printf("Numéro de compte: %s\n", compteclient->numero);
+    Loading_screen ();
+    next_stage();
+
+    //solde de depart ******************
+do {
+    system("cls");
+    printf("====================Veuillez donner un solde initial !!====================\n\n");
+    printf("NB: minimum 50.000 GNF !!\n\n");
+
+    if (scanf("%lf", &compteclient->solde) != 1) // si la saisie n’est pas un nombre
+    {
+        
+        printf("\n>>> Erreur: veuillez entrer uniquement un nombre valide.\n");
+        fflush(stdin); // vider le buffer
+        Sleep(2000);
+        continue; // recommence la boucle
+    }
+
+    if (compteclient->solde < 50000) 
+    {
+        printf("\n>>> Erreur: le solde doit être au minimum de 50.000 GNF.\n");
+        Sleep(2000);
+    }
+
+} while (compteclient->solde < 50000);
+
+printf("\n>>> Solde initial enregistré: %.2lf GNF\n", compteclient->solde);
+Sleep(2000);
+next_stage();
+
+    //le type de compte **************************
+
+int* choixType=calloc (1,sizeof(int));
+
+do {
+    system("cls");
+    printf("====================Quel type de compte voulez-vous créer ?====================\n\n");
+    printf("NB: Un compte courant permet des dépôts, retraits et consultations illimités\n");
+    printf("    pour la gestion quotidienne.\n");
+    printf("    Un compte épargne génère des intérêts mais limite la fréquence ou le montant\n");
+    printf("    des retraits et consultations afin d’encourager l’épargne.\n\n");
+
+    printf(">>> 1) Compte courant\n");
+    printf(">>> 2) Compte épargne\n\n");
+    printf("Votre choix: ");
+    scanf("%d", choixType);
+
+    if (*choixType == 1) {
+        strcpy(compteclient->type, "Courant");
+    } else if (*choixType == 2) {
+        strcpy(compteclient->type, "Epargne");
+    } else {
+        printf("\n>>> Erreur: veuillez entrer 1 ou 2.\n");
+        Sleep(2000);
+    }
+
+} while (*choixType != 1 && *choixType != 2);
+free(choixType);
+
+printf("\n>>> Type de compte enregistré: %s\n", compteclient->type);
+Sleep(2000);
+next_stage();
+
+    //adresse du proprio***************
+do {
+    system("cls");
+    printf("====================Veuillez entrer l'adresse du propriétaire du compte====================\n\n");
+    printf("NB: Maximum 30 caractères autorisés.\n\n");
+
+    fflush(stdin); // vider le buffer avant lecture
+    fgets(compteclient->adresse, sizeof(compteclient->adresse), stdin);
+
+    // Supprimer le \n si présent
+    compteclient->adresse[strcspn(compteclient->adresse, "\n")] = '\0';
+
+    if (strlen(compteclient->adresse) > ADRESSE) 
+    {
+        printf("\n>>> Erreur: l'adresse est trop longue (max 30 caractères).\n");
+        Sleep(2000);
+    }
+
+} while (strlen(compteclient->adresse) > ADRESSE);
+
+printf("\n>>> Adresse enregistrée: %s\n", compteclient->adresse);
+Sleep(2000);
+system("cls");
+printf(">>>>> Compte cree avec succes merci d'avoir choisie GuyBank !!\n");
+Sleep(2500);
+next_stage();
 
 }
 
+/****************fin de creation de compte *******************/
+         
+
+
+
+
 /********************** 2 Faire un depot !!************************/
+
+
+
+
+
+
+
+/*************************16 afficher tous les comptes !! *********************/
+void listeComptes() {
+    system("cls");
+    printf("=============== Liste de tous les comptes créés ===============\n\n");
+
+    if (nombrecompte == 0) {
+        printf(">>> Aucun compte n'a encore été créé.\n");
+        Sleep(2000);
+        return;
+    }
+
+    for (int i = 0; i < nombrecompte; i++) {
+        compte *c = &tbcompte[i];
+        printf("---------------------------------------------------------------\n");
+        printf("Numéro de compte : %s\n", c->numero);
+        printf("Nom              : %s\n", c->nom);
+        printf("Prénom           : %s\n", c->prenom);
+        printf("Type             : %s\n", c->type);
+        printf("Solde            : %.2lf GNF\n", c->solde);
+        printf("État             : %s\n", c->etat);
+        printf("Date de création : %02d/%02d/%d %02d:%02d:%02d\n",
+               c->d_creation.jour, c->d_creation.mois, c->d_creation.annee,
+               c->d_creation.heure, c->d_creation.minute, c->d_creation.seconde);
+    }
+
+    printf("---------------------------------------------------------------\n");
+    printf(">>> Total des comptes créés : %d\n", nombrecompte);
+
+    // Attente du retour au menu
+    int retour;
+    do {
+        printf("\nAppuyez sur 0 pour revenir au menu principal: ");
+        scanf("%d", &retour);
+    } while (retour != 0);
+
+    system("cls");
+    next_stage();
+}
+
+
+
+
+
+/**************Fonction made by me**********************/
+
+void Loading_screen () //ecran de chargement
+{
+printf("9"); Sleep(1000); printf("\b \b"); 
+printf("8"); Sleep(1000); printf("\b \b"); 
+printf("7"); Sleep(1000); printf("\b \b"); 
+printf("6"); Sleep(1000); printf("\b \b"); 
+printf("5"); Sleep(1000); printf("\b \b"); 
+printf("4"); Sleep(1000); printf("\b \b"); 
+printf("3"); Sleep(1000); printf("\b \b");
+printf("2"); Sleep(1000); printf("\b \b");
+printf("1"); Sleep(1000); printf("\b \b");
+printf("0"); Sleep(0500); printf("\b \b");
+
+}
+
+void next_stage() // etape suivante !!
+{
+system("cls");
+printf("Etape suivante ...");
+Sleep(1500);
+system("cls");
+}
