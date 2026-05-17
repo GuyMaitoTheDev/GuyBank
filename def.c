@@ -19,8 +19,13 @@ void login ()
     for (int i=0 ; i<20;i++)
     {
         touch = getch();
+        if (touch == 13 && i ==0 )
+    {
+        i--;
+        continue;
+    } 
         
-        if(touch == 13)
+       else if(touch == 13)
         {
             username[i]='\0';
             break;
@@ -49,8 +54,13 @@ void login ()
     for (int i=0 ; i<20;i++)
     {
         touch =getch();
+        if (touch == 13 && i ==0 )
+    {
+        i--;
+        continue;
+    } 
         
-        if(touch == 13)
+       else if(touch == 13)
         {
             password[i]='\0';
             break;
@@ -115,8 +125,10 @@ void menu()
             system ("cls");
 
     /***************Fin de la description du programme !!!!! ************************/  
-
+        
             int choix;
+            char buffer[10]; // buffer pour la saisie
+        do {    
         a : printf("==================== Menu principale ==================== \n\n");
             printf("#1-Creation de compte.\n");
             printf("#2- Effectuer un dépot.\n");
@@ -138,10 +150,62 @@ void menu()
             printf("#18- Liste des comptes bloqués.\n");
             printf("#0- pour quitter l’application.\n\n");
 
-            printf("Votre choix:\n");
-            scanf("%d",&choix);
+            /*******secu choix du menu *******/
+    printf("Votre choix:\n");
 
+    if (fgets(buffer, sizeof(buffer), stdin) == NULL) 
+    {
+        choix = -1;
+        continue;
+    }
 
+    buffer[strcspn(buffer, "\n")] = '\0'; // Supprimer le \n
+
+    // Vérifier si la saisie est vide (Entrée seule)
+    if (strlen(buffer) == 0) 
+    {
+        printf("\n>>> Erreur: vous devez entrer un nombre.\n");
+        Sleep(2000);
+        system("cls");
+        choix = -1;
+        continue;
+    }
+
+    // Vérifier que la saisie est composée uniquement de chiffres
+    int valide = 1;
+    for (int i = 0; i < strlen(buffer); i++) 
+    {
+        if (!isdigit(buffer[i])) 
+        {
+            valide = 0;
+            break;
+        }
+    }
+
+    if (!valide) 
+    {
+        printf("\n>>> Erreur: veuillez entrer uniquement un nombre.\n");
+        Sleep(2000);
+        system("cls");
+        choix = -1;
+        continue;
+    }
+
+    // Convertir en entier
+    choix = atoi(buffer);
+
+    // Vérifier que le choix est dans la plage du menu
+    if (choix < 0 || choix > 18) 
+    {
+        printf("\n>>> Erreur: choix invalide, entrez un nombre entre 0 et 18.\n");
+        Sleep(2000);
+        system("cls");
+        choix = -1;
+    }
+
+} while (choix == -1);
+
+/********************************************************************/
             switch (choix)
             {
 
@@ -222,7 +286,7 @@ void menu()
                 printf("Modification des info d'un compte >>>\n");
                 Sleep(1500);
                 system("cls");
-                        // fonction modifiaction info ();
+                        modification();
                 printf("retour vers le menu principale veuillez patienter !! >>>\n");
                 Sleep(1500);
                 system("cls");        
@@ -234,7 +298,7 @@ void menu()
                 printf("Suppression de compte >>>\n");
                 Sleep(1500);
                 system("cls");
-                        // fonction de suppression de compte ();
+                        suppression();;
                 printf("retour vers le menu principale veuillez patienter !! >>>\n");
                 Sleep(1500);
                 system("cls");        
@@ -423,7 +487,13 @@ printf("===============Nous somme le %02d/%02d/%d et il est: %02d:%02d:%02d=====
     {
     touch = getch();
 
-    if (touch == 13) 
+    if (touch == 13 && i ==0 )
+    {
+        i--;
+        continue;
+    } 
+
+   else if (touch == 13) 
     { 
         compteclient->nom[i] = '\0'; // Entrée
         break;
@@ -465,7 +535,13 @@ printf("====================Veiller entrer votre (ou vos) prenom(s).============
     {
     touch = getch();
 
-    if (touch == 13) 
+    if (touch == 13 && i ==0 )
+    {
+        i--;
+        continue;
+    } 
+
+    else if (touch == 13 ) 
     { 
         compteclient->prenom[i] = '\0'; // Entrée
         break;
@@ -500,10 +576,79 @@ printf("====================Veiller entrer votre (ou vos) prenom(s).============
 next_stage();
 
         //Numero du compte ******************
-printf("====================Votre Numero de compte est le suivant !!.====================\n\n");
-printf("NB: Ce numero est unique et vous est atribuer automatiquement a la creation du compte.\nMerci de bien le note!!\n\n");
-sprintf(compteclient->numero, "A%04d", nombrecompte); // format du num de compte
-printf("Numéro de compte: %s\n", compteclient->numero);
+char saisie[10]; // buffer plus grand pour éviter débordement
+int valide;
+
+do 
+{
+    valide = 1;
+    system("cls");
+    printf("========== Donner un numéro de compte!! ===============\n\n");
+    printf("NB: le format est Axxxx avec x des chiffres uniquement !!\n");
+    printf(">>> Entrez les 4 chiffres: A");
+
+    // Lecture sécurisée avec fgets
+    fflush(stdin); // vider le buffer avant lecture
+    if (fgets(saisie, sizeof(saisie), stdin) == NULL) 
+    {
+        valide = 0;
+        continue;
+    }
+
+    // Supprimer le \n si présent
+    saisie[strcspn(saisie, "\n")] = '\0';
+
+    // Vérifier que la saisie fait exactement 4 caractères
+    if (strlen(saisie) != 4) 
+    {
+        printf("\n>>> Erreur: vous devez entrer exactement 4 chiffres.\n");
+        Sleep(2000);
+        valide = 0;
+        continue;
+    }
+
+    // Vérifier que tous les caractères sont des chiffres
+    for (int i = 0; i < 4; i++) 
+    {
+        if (!isdigit(saisie[i])) 
+        {
+            valide = 0;
+            break;
+        }
+    }
+
+    if (!valide) 
+    {
+        printf("\n>>> Erreur: veuillez entrer uniquement des chiffres.\n");
+        Sleep(2000);
+        continue;
+    }
+
+    // Construire le matricule complet avec 'A'
+    sprintf(compteclient->numero, "A%s", saisie);
+
+    // Vérifier si le matricule existe déjà
+    int existe = 0;
+    for (int i = 0; i < nombrecompte - 1; i++) 
+    {
+        if (strcmp(tbcompte[i].numero, compteclient->numero) == 0) 
+        {
+            existe = 1;
+            break;
+        }
+    }
+
+    if (existe) 
+    {
+        printf("\n>>> Erreur: ce numéro de compte existe déjà.\n");
+        Sleep(2000);
+        valide = 0;
+    }
+
+} while (!valide);
+
+printf("\n>>> Numéro de compte enregistré: %s\n", compteclient->numero);
+Sleep(2000);
     Loading_screen ();
     next_stage();
 
@@ -551,11 +696,15 @@ do {
     printf("Votre choix: ");
     scanf("%d", choixType);
 
-    if (*choixType == 1) {
+    if (*choixType == 1) 
+    {
         strcpy(compteclient->type, "Courant");
-    } else if (*choixType == 2) {
+    } else if (*choixType == 2) 
+    {
         strcpy(compteclient->type, "Epargne");
-    } else {
+    } else 
+    {
+        fflush(stdin); // vider le buffer
         printf("\n>>> Erreur: veuillez entrer 1 ou 2.\n");
         Sleep(2000);
     }
@@ -1070,15 +1219,255 @@ void depot()
 }
 
 /************************** 7 modification de compte !!!!**********************/
+    void modification() 
+    {
+    char num[6];
+    int trouve = 0;
 
+    system("cls");
+    printf(">>> ======Veuillez entrer le numéro du compte à modifier: =======\n\n");
+    scanf("%5s", num);
+    system("cls");
 
+    for (int i = 0; i < nombrecompte; i++) 
+    {
+        compte *c = &tbcompte[i];
+        if (strcmp(c->numero, num) == 0) 
+        {
+            trouve = 1;
+
+            int choix;
+            do 
+            {
+                // Affichage des infos avec numéros
+                printf(">>>======= Informations du compte %s:========\n", c->numero);
+                printf("1 - Nom          : %s\n", c->nom);
+                printf("2 - Prénom       : %s\n", c->prenom);
+                printf("3 - Adresse      : %s\n", c->adresse);
+                printf("4 - Type         : %s\n", c->type);
+                printf("0 - Retour menu\n");
+
+                printf("\n>>> Choisissez l’élément à modifier:\n\n");
+                scanf("%d", &choix);
+                system("cls");
+
+                switch (choix) 
+                {
+                    case 1:
+                        printf(">>> Nouveau nom:\n\n");
+                        printf("NB: Les caractere spesiaux ne sont pas autoriser !!\n\n");
+                            char touch;
+                            for (int i = 0; i < NOM; i++) 
+                            {
+                            touch = getch();
+
+                            if (touch == 13) 
+                            { 
+                                c->nom[i] = '\0'; // Entrée
+                                break;
+                            }
+
+                            else if (touch == 8) 
+                            { 
+                                if (i > 0) 
+                                {
+                                    i -= 2;
+                                    printf("\b \b"); // Backspace
+                                }
+                            }
+                            else 
+                            {
+                                // Vérification : uniquement lettres ou espace
+                                if (isalpha(touch) || isspace(touch)) 
+                                {
+                                    c->nom[i] = touch;
+                                    printf("%c", touch);
+                                } 
+
+                                else 
+                                {
+                                    // caractère interdit on ignore
+                                    printf("X");
+                                    Sleep(0700);
+                                    printf("\b \b");
+                                    i--; // on recule l’index pour réécrire à la même position
+                                }
+                            }
+                        }
+                        printf("\n>>> Nom modifié avec succès.\n");
+                        break;
+                    case 2:
+                        printf(">>> Nouveau prénom:\n\n");
+                        printf("NB: Les caractere spesiaux ne sont pas autoriser !!\n\n");
+                        for (int i = 0; i < PRENOM; i++) 
+                        {
+                        touch = getch();
+
+                        if (touch == 13) 
+                        { 
+                            c->prenom[i] = '\0'; // Entrée
+                            break;
+                        }
+
+                        else if (touch == 8) 
+                        { 
+                            if (i > 0) 
+                            {
+                                i -= 2;
+                                printf("\b \b"); // Backspace
+                            }
+                        }
+                        else {
+                            // Vérification : uniquement lettres ou espace
+                            if (isalpha(touch) || isspace(touch)) 
+                            {
+                                c->prenom[i] = touch;
+                                printf("%c", touch);
+                            } 
+
+                            else 
+                            {
+                                // caractère interdit on ignore
+                                printf("X");
+                                Sleep(0700);
+                                printf("\b \b");
+                                i--; // on recule l’index pour réécrire à la même position
+                            }
+                        }
+                    }
+                        printf("\n>>> Prenom modifié avec succès.\n");
+                        break;
+                    case 3:
+                        printf(">>> Nouvelle adresse (max 30 caractères):\n");
+                        fflush(stdin);
+                        fgets(c->adresse, sizeof(c->adresse), stdin);
+                        c->adresse[strcspn(c->adresse, "\n")] = '\0';
+                        printf("\n>>> Adresse modifiée avec succès.\n");
+                        break;
+                    case 4:
+                        {
+                            int typeChoix;
+                            do 
+                            {
+                                printf(">>> Nouveau type de compte\n(1 = Courant, 2 = Epargne):\n");
+                                scanf("%d", &typeChoix);
+                                if (typeChoix == 1) 
+                                {
+                                    strcpy(c->type, "Courant");
+                                } else if (typeChoix == 2) 
+                                {
+                                    strcpy(c->type, "Epargne");
+                                } else 
+                                {
+                                    printf("\n>>> Erreur: veuillez entrer 1 ou 2.\n");
+                                }
+                            } while (typeChoix != 1 && typeChoix != 2);
+                            printf("\n>>> Type de compte modifié avec succès.\n");
+                        }
+                        break;
+                    case 0:
+                        printf("\n>>> Retour au menu principal...\n");
+                        Sleep(1500);
+                        break;
+                    default:
+                        fflush(stdin);
+                        printf("\n>>> Choix incorrect, veuillez réessayer.\n");
+                        Sleep(2000);
+                        break;
+                }
+
+                Sleep(2000);
+                system("cls");
+
+            } while (choix != 0);
+
+            return;
+        }
+    }
+
+    if (!trouve) 
+    {
+        printf("\n>>> Erreur: aucun compte trouvé avec ce numéro.\n");
+        Sleep(2500);
+    }
+}
 
 /************************** 8 suppression de compte !!!!**********************/
+    void suppression() 
+    {
+    char num[6];
+    int trouve = 0;
+
+    system("cls");
+    printf(">>> Veuillez entrer le numéro du compte à supprimer:\n");
+    scanf("%5s", num); // lecture sécurisée
+    system("cls");
+
+    for (int i = 0; i < nombrecompte; i++) 
+    {
+        compte *c = &tbcompte[i];
+        if (strcmp(c->numero, num) == 0) 
+        {
+            trouve = 1;
+
+            // Afficher infos du compte
+            printf(">>> Informations du compte:\n");
+            printf("Numéro : %s\n", c->numero);
+            printf("Nom    : %s %s\n", c->nom, c->prenom);
+            printf("Type   : %s\n", c->type);
+            printf("Solde  : %.2lf GNF\n", c->solde);
+            printf("État   : %s\n", c->etat);
+
+            // Confirmation
+            int choix;
+            printf("\nVoulez-vous vraiment supprimer ce compte ?\n(1 = Oui, 0 = Non):");
+            scanf("%d", &choix);
+
+            if (choix == 1) 
+            {
+                // Décaler les comptes suivants
+                for (int j = i; j < nombrecompte - 1; j++) 
+                {
+                    tbcompte[j] = tbcompte[j + 1];
+                }
+
+                // Réduire le nombre de comptes
+                nombrecompte--;
+
+                // Réallocation mémoire
+                if (nombrecompte > 0) 
+                {
+                    tbcompte = realloc(tbcompte, nombrecompte * sizeof(compte));
+                } else 
+                {
+                    free(tbcompte);
+                    tbcompte = NULL;
+                }
+
+                printf("\n>>> Le compte %s a été supprimé avec succès.\n", num);
+            } 
+            else 
+            {
+                printf("\n>>> Suppression annulée.\n");
+            }
+
+            Sleep(2500);
+            return;
+        }
+    }
+
+    if (!trouve) 
+    {
+        printf("\n>>> Erreur: aucun compte trouvé avec ce numéro.\n");
+        Sleep(2500);
+    }
+}
 
 
 
 /*************************16 afficher tous les comptes !! *********************/
-void listeComptes() {
+void listeComptes() 
+{
     system("cls");
     printf("=============== Liste de tous les comptes créés ===============\n\n");
 
@@ -1113,6 +1502,7 @@ void listeComptes() {
     {
         printf("\nAppuyez sur 0 pour revenir au menu principal: ");
         scanf("%d", &retour);
+        fflush(stdin);
     } while (retour != 0);
 
     system("cls");

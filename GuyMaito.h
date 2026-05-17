@@ -61,6 +61,8 @@ typedef struct
  void consultation ();  // 4 consultation du solde
  void bloquage ();     // 5 bloquage de compte
  void activation ();  // 6 activation de compte
+ void modification(); // 7 modification de compte
+ void suppression(); // 8 suppression de compte
 
  void listeComptes(); // 16 Afficher tout les compte cree !!
 
