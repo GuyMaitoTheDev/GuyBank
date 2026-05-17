@@ -41,8 +41,11 @@ typedef struct
     datetime d_creation; // gestion de la date et de l'heure des compte
     char etat[10];
     int depot;
+    datetime d_depot[MAX]; // gestion de la date des depot
     int retrait;
+    datetime d_retrait[MAX]; // gestion de date de retrait
     int consultation;
+    datetime d_consultation[MAX]; //gestion de la date de consultation
 
  } compte;
 
@@ -53,6 +56,12 @@ typedef struct
 
 /************************fonction du menu ********************************/
  void creationCompte ();  // 1 creation de compte
+ void depot ();           // 2 depot
+ void retrait ();        // 3 retrait
+ void consultation ();  // 4 consultation du solde
+ void bloquage ();     // 5 bloquage de compte
+ void activation ();  // 6 activation de compte
+
  void listeComptes(); // 16 Afficher tout les compte cree !!
 
 

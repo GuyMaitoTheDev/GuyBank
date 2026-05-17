@@ -162,7 +162,7 @@ void menu()
                 printf("Faire un depot >>>\n");
                 Sleep(1500);
                 system("cls");
-                        // fonction depot ();
+                           depot ();
                 printf("retour vers le menu principale veuillez patienter !! >>>\n");
                 Sleep(1500);
                 system("cls");        
@@ -174,7 +174,7 @@ void menu()
                 printf("Faire un retrait >>>\n");
                 Sleep(1500);
                 system("cls");
-                        // fonction retrait ();
+                            retrait ();
                 printf("retour vers le menu principale veuillez patienter !! >>>\n");
                 Sleep(1500);
                 system("cls");        
@@ -186,7 +186,7 @@ void menu()
                 printf("Consultation de solde >>>\n");
                 Sleep(1500);
                 system("cls");
-                        // fonction de consultation de solde ();
+                        consultation ();
                 printf("retour vers le menu principale veuillez patienter !! >>>\n");
                 Sleep(1500);
                 system("cls");        
@@ -198,7 +198,7 @@ void menu()
                 printf("Bloquer un compte >>>\n");
                 Sleep(1500);
                 system("cls");
-                        // fonction de bloquage de compte ();
+                         bloquage ();
                 printf("retour vers le menu principale veuillez patienter !! >>>\n");
                 Sleep(1500);
                 system("cls");        
@@ -210,7 +210,7 @@ void menu()
                 printf("Activation de compte >>>\n");
                 Sleep(1500);
                 system("cls");
-                        // fonction d'activation de compte ();
+                         activation ();
                 printf("retour vers le menu principale veuillez patienter !! >>>\n");
                 Sleep(1500);
                 system("cls");        
@@ -397,6 +397,9 @@ void creationCompte ()
 
 
     compte *compteclient = &tbcompte[nombrecompte - 1];
+    compteclient->depot = 0;
+    compteclient->retrait = 0;
+    compteclient->consultation = 0;
     strcpy(compteclient->etat, "Actif"); // les compte sont actif par defaut !!
     //date et heure de base du compte*****************
 
@@ -593,17 +596,484 @@ next_stage();
 
 }
 
-/****************fin de creation de compte *******************/
-         
-
-
-
 
 /********************** 2 Faire un depot !!************************/
 
+void depot() 
+{
+    char num[6];
+    double montant;
+    int trouve;
+
+    do {
+        trouve = 0;
+        system("cls");
+        printf(">>> Veuillez entrer le numéro du compte:\n");
+        scanf("%5s", num); // limite à 5 caractères + '\0'
+        system("cls");
+        // Parcours du tableau pour chercher le compte
+        for (int i = 0; i < nombrecompte; i++) 
+        {
+            compte *c = &tbcompte[i];
+            if (strcmp(c->numero, num) == 0) 
+            {
+                trouve = 1;
+                // Vérification de l’état du compte
+        if (strcmp(c->etat, "Bloqué") == 0) 
+        {
+            printf("\n>>> Ce compte est bloqué, vous n'êtes pas autorisé à effectuer cette transaction.\n");
+            Sleep(3000);
+            return; // on arrête la fonction
+        }
+
+                // Saisie sécurisée du montant
+                do {
+                    printf(">>> Entrez le montant du dépôt (minimum 50.000 GNF):\n");
+                    if (scanf("%lf", &montant) != 1) 
+                    {
+                        printf("\n>>> Erreur: veuillez entrer un nombre valide.\n");
+                        Sleep(2500);
+                        system("cls");
+
+                        // vider le buffer proprement
+                        int ch;
+                        while ((ch = getchar()) != '\n' && ch != EOF); //La boucle continue tant que : ch n’est pas un retour à la ligne ('\n'), et qu’on n’est pas arrivé à la fin du fichier (EOF).
+
+                        continue; // recommence la saisie
+                    }
+
+                    if (montant < 50000) 
+                    {
+                        printf("\n>>> Erreur: le dépôt doit être au minimum de 50.000 GNF.\n");
+                        Sleep(2500);
+                        system("cls");
+                    }
+
+                } while (montant < 50000);
+
+                // Mise à jour du solde
+                c->solde += montant;
+                c->depot++;
+
+                // Stockage de la date du dépôt dans l’historique
+                time_t maintenant;
+                time(&maintenant);
+                struct tm *infoTemps = localtime(&maintenant);
+
+                c->d_depot[c->depot - 1].jour   = infoTemps->tm_mday;
+                c->d_depot[c->depot - 1].mois   = infoTemps->tm_mon + 1;
+                c->d_depot[c->depot - 1].annee  = infoTemps->tm_year + 1900;
+                c->d_depot[c->depot - 1].heure  = infoTemps->tm_hour;
+                c->d_depot[c->depot - 1].minute = infoTemps->tm_min;
+                c->d_depot[c->depot - 1].seconde= infoTemps->tm_sec;
+
+                printf("\n>>> Dépôt effectué avec succès !\n");
+                printf("Nouveau solde: %.2lf GNF\n", c->solde);
+                printf("Nombre de dépôts sur le compte %s: %d\n",c->numero ,c->depot);
+                printf("Dernier dépôt le: %02d/%02d/%d %02d:%02d:%02d\n",
+                       c->d_depot[c->depot - 1].jour, c->d_depot[c->depot - 1].mois, c->d_depot[c->depot - 1].annee,
+                       c->d_depot[c->depot - 1].heure, c->d_depot[c->depot - 1].minute, c->d_depot[c->depot - 1].seconde);
+                break;
+            }
+        }
+
+        if (!trouve) 
+        {
+            printf("\n>>> Erreur: aucun compte trouvé avec ce numéro.\n");
+            Sleep(2000);
+        }
+
+    } while (!trouve); // redemande tant que le compte n’existe pas
+
+    // Retour au menu
+    int retour;
+    do {
+        printf("\nAppuyez sur 0 pour revenir au menu principal: ");
+        if (scanf("%d", &retour) != 1) {
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF);
+            retour = -1; // force la boucle à recommencer
+        }
+    } while (retour != 0);
+
+    system("cls");
+    next_stage();
+}
+
+  /******************** 3 Faire un retrait !!************************/
+    void retrait() 
+    {
+        char num[6];          // numéro de compte saisi
+        double montant;       // montant demandé
+        int trouve;           // indicateur si le compte existe
+
+    do {
+        trouve = 0;       // réinitialisation avant chaque recherche
+        system("cls");
+        printf(">>> Veuillez entrer le numéro du compte:\n");
+        scanf("%5s", num); // lecture sécurisée (max 5 caractères)
+        system("cls");
+
+        // Parcours de tous les comptes
+        for (int i = 0; i < nombrecompte; i++) 
+        {
+            compte *c = &tbcompte[i]; // pointeur vers le compte courant
+            if (strcmp(c->numero, num) == 0) 
+            {
+                trouve = 1; // compte trouvé
+                // Vérification de l’état du compte
+        if (strcmp(c->etat, "Bloqué") == 0) 
+        {
+            printf("\n>>> Ce compte est bloqué, vous n'êtes pas autorisé à effectuer cette transaction.\n");
+            Sleep(3000);
+            return; // on arrête la fonction
+        }
+
+                // Vérification du type épargne et limite de retraits
+                if (strcmp(c->type, "Epargne") == 0 && c->retrait >= 15) 
+                {
+                    printf("\n>>> Erreur: le compte %s est de type Epargne.\n", c->numero);
+                    printf(">>> Limite de 15 retraits par mois atteinte.\n");
+                    Sleep(3000);
+                    return;
+                }
+
+                // Saisie sécurisée du montant
+                do {
+                    printf(">>> Entrez le montant du retrait (minimum 50.000 GNF):\n");
+                    if (strcmp(c->type, "Epargne") == 0) 
+                    {
+                        printf(">>> NB: Pour un compte Epargne, le retrait maximum autorisé est de 1.000.000 GNF.\n");
+                        printf(">>> Vous avez droit à 15 retraits par mois, il vous reste %d retraits.\n", 15 - c->retrait);
+                    }
+
+                    if (scanf("%lf", &montant) != 1) 
+                    {
+                        printf("\n>>> Erreur: veuillez entrer un nombre valide.\n");
+                        Sleep(2500);
+                        system("cls");
+
+                        int ch;
+                        while ((ch = getchar()) != '\n' && ch != EOF); // vide le buffer
+                        continue;
+                    }
+
+                    // Vérification des bornes
+                    if (montant < 50000) 
+                    {
+                        printf("\n>>> Erreur: le retrait doit être au minimum de 50.000 GNF.\n");
+                        Sleep(2500);
+                        system("cls");
+                    }
+                    if (strcmp(c->type, "Epargne") == 0 && montant > 1000000) 
+                    {
+                        printf("\n>>> Erreur: pour un compte Epargne, le retrait maximum est de 1.000.000 GNF.\n");
+                        Sleep(2500);
+                        system("cls");
+                        montant = 0; // force la boucle à recommencer
+                    }
+
+                    // Calcul avec commission GuyBank
+                    double commission = montant * 0.05;
+                    double totalRetrait = montant + commission;
+
+                    // Vérification du solde suffisant
+                    if (c->solde < totalRetrait) 
+                    {
+                        printf("\n>>> Erreur: solde insuffisant.\n");
+                        printf("Solde actuel: %.2lf GNF\n", c->solde);
+                        Sleep(3000);
+                        system("cls");
+                        montant = 0; // force la boucle à recommencer
+                    }
+
+                } while (montant < 50000 || 
+                         (strcmp(c->type, "Epargne") == 0 && montant > 1000000) ||
+                         (c->solde < montant + montant * 0.05));
+
+                // Calcul de la commission GuyBank (5%)
+                double commission = montant * 0.05;
+                double totalRetrait = montant + commission;
+
+                // Mise à jour du solde
+                c->solde -= totalRetrait;
+                c->retrait++;
+
+                // Stockage de la date du retrait
+                time_t maintenant;
+                time(&maintenant);
+                struct tm *infoTemps = localtime(&maintenant);
+
+                c->d_retrait[c->retrait - 1].jour   = infoTemps->tm_mday;
+                c->d_retrait[c->retrait - 1].mois   = infoTemps->tm_mon + 1;
+                c->d_retrait[c->retrait - 1].annee  = infoTemps->tm_year + 1900;
+                c->d_retrait[c->retrait - 1].heure  = infoTemps->tm_hour;
+                c->d_retrait[c->retrait - 1].minute = infoTemps->tm_min;
+                c->d_retrait[c->retrait - 1].seconde= infoTemps->tm_sec;
+
+                // Messages à l’utilisateur
+                printf("\n>>> Retrait effectué avec succès !\n");
+                printf("Montant demandé: %.2lf GNF\n", montant);
+                printf("Commission GuyBank (5%%): %.2lf GNF\n", commission);
+                printf("Total retiré: %.2lf GNF\n", totalRetrait);
+                printf("Nouveau solde: %.2lf GNF\n", c->solde);
+                printf("Nombre de retraits sur le compte %s: %d\n", c->numero, c->retrait);
+                printf("Dernier retrait le: %02d/%02d/%d %02d:%02d:%02d\n",
+                       c->d_retrait[c->retrait - 1].jour, c->d_retrait[c->retrait - 1].mois, c->d_retrait[c->retrait - 1].annee,
+                       c->d_retrait[c->retrait - 1].heure, c->d_retrait[c->retrait - 1].minute, c->d_retrait[c->retrait - 1].seconde);
+
+                // Si compte épargne → afficher retraits restants
+                if (strcmp(c->type, "Epargne") == 0) {
+                    printf(">>> Retraits restants ce mois: %d\n", 15 - c->retrait);
+                }
+
+                break;
+            }
+        }
+
+        if (!trouve) 
+        {
+            printf("\n>>> Erreur: aucun compte trouvé avec ce numéro.\n");
+            Sleep(2000);
+        }
+
+    } while (!trouve);
+
+    int retour;
+    do {
+        printf("\nAppuyez sur 0 pour revenir au menu principal:\n");
+        if (scanf("%d", &retour) != 1) 
+        {
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF);
+            retour = -1;
+        }
+    } while (retour != 0);
+
+    system("cls");
+    next_stage();
+}
+/************************** 4 Coonsultation solde compte !!***********************/
+    void consultation() 
+    {
+    char num[6];      // numéro de compte saisi
+    int trouve;       // indicateur si le compte existe
+
+    do 
+    {
+        trouve = 0;
+        system("cls");
+        printf(">>> Veuillez entrer le numéro du compte:\n");
+        scanf("%5s", num); // lecture sécurisée (max 5 caractères)
+        system("cls");
+
+        // Parcours de tous les comptes
+        for (int i = 0; i < nombrecompte; i++) 
+        {
+            compte *c = &tbcompte[i]; // pointeur vers le compte courant
+            if (strcmp(c->numero, num) == 0) 
+            {
+                trouve = 1; // compte trouvé
+
+                // Vérification du type épargne et limite de consultations
+                if (strcmp(c->type, "Epargne") == 0 && c->consultation >= 20) 
+                {
+                    printf("\n>>> Erreur: le compte %s est de type Epargne.\n", c->numero);
+                    printf(">>> Limite de 20 consultations par mois atteinte.\n");
+                    Sleep(3000);
+                    return;
+                }
+
+                // Mise à jour du compteur de consultations
+                c->consultation++;
+
+                // Stockage de la date de la consultation
+                time_t maintenant;
+                time(&maintenant);
+                struct tm *infoTemps = localtime(&maintenant);
+
+                c->d_consultation[c->consultation - 1].jour   = infoTemps->tm_mday;
+                c->d_consultation[c->consultation - 1].mois   = infoTemps->tm_mon + 1;
+                c->d_consultation[c->consultation - 1].annee  = infoTemps->tm_year + 1900;
+                c->d_consultation[c->consultation - 1].heure  = infoTemps->tm_hour;
+                c->d_consultation[c->consultation - 1].minute = infoTemps->tm_min;
+                c->d_consultation[c->consultation - 1].seconde= infoTemps->tm_sec;
+
+                // Affichage des infos du compte
+                printf("\n>>> Consultation réussie !\n");
+                printf("Numéro de compte : %s\n", c->numero);
+                printf("Nom              : %s %s\n", c->nom, c->prenom);
+                printf("Type             : %s\n", c->type);
+                printf("Solde actuel     : %.2lf GNF\n", c->solde);
+                printf("État             : %s\n", c->etat);
+                printf("Dernière consultation le: %02d/%02d/%d %02d:%02d:%02d\n",
+                       c->d_consultation[c->consultation - 1].jour,
+                       c->d_consultation[c->consultation - 1].mois,
+                       c->d_consultation[c->consultation - 1].annee,
+                       c->d_consultation[c->consultation - 1].heure,
+                       c->d_consultation[c->consultation - 1].minute,
+                       c->d_consultation[c->consultation - 1].seconde);
+
+                // Si compte épargne → afficher consultations restantes
+                if (strcmp(c->type, "Epargne") == 0) 
+                {
+                    printf(">>> Consultations restantes ce mois: %d\n", 20 - c->consultation);
+                }
+
+                break;
+            }
+        }
+
+        if (!trouve) 
+        {
+            printf("\n>>> Erreur: aucun compte trouvé avec ce numéro.\n");
+            Sleep(2000);
+        }
+
+    } while (!trouve);
+
+    // Retour au menu
+    int retour;
+    do {
+        printf("\nAppuyez sur 0 pour revenir au menu principal:\n");
+        if (scanf("%d", &retour) != 1) {
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF);
+            retour = -1;
+        }
+    } while (retour != 0);
+
+    system("cls");
+    next_stage();
+}
+
+/************************* 5 Bloque un compte !! *************************/
+
+    void bloquage() 
+    {
+    char num[6];
+    int trouve = 0;
+
+    system("cls");
+    printf(">>> Veuillez entrer le numéro du compte à bloquer:\n");
+    scanf("%5s", num);
+    system("cls");
+
+    for (int i = 0; i < nombrecompte; i++) 
+    {
+        compte *c = &tbcompte[i];
+        if (strcmp(c->numero, num) == 0) 
+        {
+            trouve = 1;
+
+            // Vérifier si déjà bloqué
+            if (strcmp(c->etat, "Bloqué") == 0) 
+            {
+                printf("\n>>> Le compte %s est déjà bloqué.\n", c->numero);
+                Sleep(2500);
+                return;
+            }
+
+            // Afficher infos du compte
+            printf(">>> Informations du compte:\n");
+            printf("Numéro : %s\n", c->numero);
+            printf("Nom    : %s %s\n", c->nom, c->prenom);
+            printf("Type   : %s\n", c->type);
+            printf("Solde  : %.2lf GNF\n", c->solde);
+            printf("État   : %s\n", c->etat);
+
+            // Confirmation admin
+            int choix;
+            printf("\nVoulez-vous vraiment bloquer ce compte ? (1 = Oui, 0 = Retour menu):\n");
+            scanf("%d", &choix);
+
+            if (choix == 1) 
+            {
+                strcpy(c->etat, "Bloqué");
+                printf("\n>>> Le compte %s a été bloqué avec succès.\n", c->numero);
+            } else {
+                printf("\n>>> Action annulée, retour au menu.\n");
+            }
+
+            Sleep(2500);
+            return;
+        }
+    }
+
+    if (!trouve) 
+    {
+        printf("\n>>> Erreur: aucun compte trouvé avec ce numéro.\n");
+        Sleep(2500);
+    }
+}
 
 
 
+/************************* 6 Activation d'un compte !! ********************/
+    void activation() 
+    {
+    char num[6];
+    int trouve = 0;
+
+    system("cls");
+    printf(">>> Veuillez entrer le numéro du compte à activer:\n");
+    scanf("%5s", num);
+    system("cls");
+
+    for (int i = 0; i < nombrecompte; i++) 
+    {
+        compte *c = &tbcompte[i];
+        if (strcmp(c->numero, num) == 0) 
+        {
+            trouve = 1;
+
+            // Vérifier si déjà actif
+            if (strcmp(c->etat, "Actif") == 0) 
+            {
+                printf("\n>>> Le compte %s est déjà actif.\n", c->numero);
+                Sleep(2500);
+                return;
+            }
+
+            // Afficher infos du compte
+            printf(">>> Informations du compte:\n");
+            printf("Numéro : %s\n", c->numero);
+            printf("Nom    : %s %s\n", c->nom, c->prenom);
+            printf("Type   : %s\n", c->type);
+            printf("Solde  : %.2lf GNF\n", c->solde);
+            printf("État   : %s\n", c->etat);
+
+            // Confirmation admin
+            int choix;
+            printf("\nVoulez-vous vraiment activer ce compte ? (1 = Oui, 0 = Retour menu): ");
+            scanf("%d", &choix);
+
+            if (choix == 1) 
+            {
+                strcpy(c->etat, "Actif");
+                printf("\n>>> Le compte %s a été activé avec succès.\n", c->numero);
+            } else 
+            {
+                printf("\n>>> Action annulée, retour au menu.\n");
+            }
+
+            Sleep(2500);
+            return;
+        }
+    }
+
+    if (!trouve) 
+    {
+        printf("\n>>> Erreur: aucun compte trouvé avec ce numéro.\n");
+        Sleep(2500);
+    }
+}
+
+/************************** 7 modification de compte !!!!**********************/
+
+
+
+/************************** 8 suppression de compte !!!!**********************/
 
 
 
@@ -612,13 +1082,15 @@ void listeComptes() {
     system("cls");
     printf("=============== Liste de tous les comptes créés ===============\n\n");
 
-    if (nombrecompte == 0) {
+    if (nombrecompte == 0) 
+    {
         printf(">>> Aucun compte n'a encore été créé.\n");
         Sleep(2000);
         return;
     }
 
-    for (int i = 0; i < nombrecompte; i++) {
+    for (int i = 0; i < nombrecompte; i++) 
+    {
         compte *c = &tbcompte[i];
         printf("---------------------------------------------------------------\n");
         printf("Numéro de compte : %s\n", c->numero);
@@ -637,7 +1109,8 @@ void listeComptes() {
 
     // Attente du retour au menu
     int retour;
-    do {
+    do 
+    {
         printf("\nAppuyez sur 0 pour revenir au menu principal: ");
         scanf("%d", &retour);
     } while (retour != 0);
