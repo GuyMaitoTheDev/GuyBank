@@ -16,6 +16,7 @@
 #define TYPE 8
 #define ADRESSE 30
 #define ETAT 8
+#define printf(...) printCenter(__VA_ARGS__)
 
 //fin constente de compte
 
@@ -63,14 +64,24 @@ typedef struct
  void activation ();  // 6 activation de compte
  void modification(); // 7 modification de compte
  void suppression(); // 8 suppression de compte
-
+ void situationCompte(); // 9 Situation des mouvements d’un compte
+ void situationDepot(); // 10 Situation globale des dépôts
+ void situationRetrait(); // 11 Situation globale des retraits
+ void situationConsultation(); // 12 Situation globale des consultations
+ void situationMouvements(); // 13 detaille des mouve du compte !
+ void listeComptesDate(); //14 Liste des compte cree a une date donner !!
+ void listeComptesEntreDeuxDates(); //15 liste compte entre deux date !!
  void listeComptes(); // 16 Afficher tout les compte cree !!
-
+ void listeComptesActifs(); // 17 liste de tous les compte en activiter !!
+ void listeComptesBloques(); // 18 liste de tous les compte blouer !!!
 
  /***************Fonction tips by me ************/
  void Loading_screen ();
  void next_stage();
 
+ // centrage affichage !!
+ void printCenter(const char *format, ...);
+ void printRaw(const char *format, ...); // pour afficher sans centrage
 
 
 #endif
