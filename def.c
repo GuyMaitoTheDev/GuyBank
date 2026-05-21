@@ -35,19 +35,19 @@ void login ()
             if(i>0)
             {
                 i-=2;
-                printf("\b \b");
+                printRaw("\b \b");
             }
         }
         else
         {
             username[i] = touch;
-            printf("%c",touch);
+            printRaw("%c",touch);
         }
 
         
     }
 
-    printf("\n");
+    printRaw("\n");
 
     printf("Donner le mot de passe :\n\n");
 
@@ -70,19 +70,19 @@ void login ()
             if(i>0)
             {
                 i-=2;
-                printf("\b \b");
+                printRaw("\b \b");
             }
         }
 
         else
         {
             password[i] = touch;
-            printf("*");
+            printRaw("*");
         }
          
         
     }
-    printf("\n");
+    printRaw("\n");
 
     if (strcmp(username,"Admin")!=0 || strcmp(password,"Groupe4")!=0)
     {
@@ -310,7 +310,7 @@ void menu()
                 printf("Voir la situation des mouvements d'un compte >>>\n");
                 Sleep(1500);
                 system("cls");
-                        // fonction verif situation ();
+                        situationCompte();
                 printf("retour vers le menu principale veuillez patienter !! >>>\n");
                 Sleep(1500);
                 system("cls");        
@@ -322,7 +322,7 @@ void menu()
                 printf("Situation globale des depots >>>\n");
                 Sleep(1500);
                 system("cls");
-                        // fonction verif situation globale depot ();
+                        situationDepot();
                 printf("retour vers le menu principale veuillez patienter !! >>>\n");
                 Sleep(1500);
                 system("cls");        
@@ -334,7 +334,7 @@ void menu()
                 printf("Situation globale des retrait >>>\n");
                 Sleep(1500);
                 system("cls");
-                        // fonction verif situation globale retrait ();
+                        situationRetrait();
                 printf("retour vers le menu principale veuillez patienter !! >>>\n");
                 Sleep(1500);
                 system("cls");        
@@ -346,7 +346,7 @@ void menu()
                 printf("Stituation globale des consultation de compte >>>\n");
                 Sleep(1500);
                 system("cls");
-                        // fonction verif des consultation de compte ();
+                        situationConsultation();
                 printf("retour vers le menu principale veuillez patienter !! >>>\n");
                 Sleep(1500);
                 system("cls");        
@@ -358,7 +358,7 @@ void menu()
                 printf("Situation globale des mouvement d'un compte >>>\n");
                 Sleep(1500);
                 system("cls");
-                        // fonction verif situation des mouvement d'un compte ();
+                        void situationMouvements();
                 printf("retour vers le menu principale veuillez patienter !! >>>\n");
                 Sleep(1500);
                 system("cls");        
@@ -370,7 +370,7 @@ void menu()
                 printf("Liste des compte cree >>>\n");
                 Sleep(1500);
                 system("cls");
-                        // fonction Liste des compte cree ();
+                        listeComptesDate();
                 printf("retour vers le menu principale veuillez patienter !! >>>\n");
                 Sleep(1500);
                 system("cls");        
@@ -382,7 +382,7 @@ void menu()
                 printf("Liste des compte cree entre deux date >>>\n");
                 Sleep(1500);
                 system("cls");
-                        // fonction liste des compte entre deux date ();
+                        listeComptesEntreDeuxDates();
                 printf("retour vers le menu principale veuillez patienter !! >>>\n");
                 Sleep(1500);
                 system("cls");        
@@ -406,7 +406,7 @@ void menu()
                 printf("Liste des compte actif >>>\n");
                 Sleep(1500);
                 system("cls");
-                        // fonction liste des comptes actif ();
+                        listeComptesActifs();
                 printf("retour vers le menu principale veuillez patienter !! >>>\n");
                 Sleep(1500);
                 system("cls");        
@@ -418,7 +418,7 @@ void menu()
                 printf("Liste des compte bloques >>>\n");
                 Sleep(1500);
                 system("cls");
-                        // fonction liste des comptes bloques ();
+                        listeComptesBloques();
                 printf("retour vers le menu principale veuillez patienter !! >>>\n");
                 Sleep(1500);
                 system("cls");        
@@ -504,7 +504,7 @@ printf("===============Nous somme le %02d/%02d/%d et il est: %02d:%02d:%02d=====
         if (i > 0) 
         {
             i -= 2;
-            printf("\b \b"); // Backspace
+            printRaw("\b \b"); // Backspace
         }
     }
     else 
@@ -513,15 +513,15 @@ printf("===============Nous somme le %02d/%02d/%d et il est: %02d:%02d:%02d=====
         if (isalpha(touch) || isspace(touch)) 
         {
             compteclient->nom[i] = touch;
-            printf("%c", touch);
+            printRaw("%c", touch);
         } 
 
         else 
         {
             // caractère interdit on ignore
-            printf("X");
+            printRaw("X");
             Sleep(0700);
-            printf("\b \b");
+            printRaw("\b \b");
             i--; // on recule l’index pour réécrire à la même position
         }
     }
@@ -552,7 +552,7 @@ printf("====================Veiller entrer votre (ou vos) prenom(s).============
         if (i > 0) 
         {
             i -= 2;
-            printf("\b \b"); // Backspace
+            printRaw("\b \b"); // Backspace
         }
     }
     else {
@@ -560,15 +560,15 @@ printf("====================Veiller entrer votre (ou vos) prenom(s).============
         if (isalpha(touch) || isspace(touch)) 
         {
             compteclient->prenom[i] = touch;
-            printf("%c", touch);
+            printRaw("%c", touch);
         } 
 
         else 
         {
             // caractère interdit on ignore
-            printf("X");
+            printRaw("X");
             Sleep(0700);
-            printf("\b \b");
+            printRaw("\b \b");
             i--; // on recule l’index pour réécrire à la même position
         }
     }
@@ -1401,6 +1401,7 @@ void depot()
     system("cls");
     printf(">>> Veuillez entrer le numéro du compte à supprimer:\n");
     scanf("%5s", num); // lecture sécurisée
+    fflush(stdin);
     system("cls");
 
     for (int i = 0; i < nombrecompte; i++) 
@@ -1463,7 +1464,543 @@ void depot()
     }
 }
 
+/****************************9 consultation des mouvement d'un compte !! ***********/
+    void situationCompte() 
+    {
+    char num[6];
+    int trouve = 0;
 
+    system("cls");
+    printf(">>> Veuillez entrer le numéro du compte:\n");
+    scanf("%5s", num);
+    fflush(stdin);
+    system("cls");
+
+    for (int i = 0; i < nombrecompte; i++) 
+    {
+        compte *c = &tbcompte[i];
+        if (strcmp(c->numero, num) == 0) 
+        {
+
+            trouve = 1;
+
+            int totalMouvements = c->depot + c->retrait + c->consultation;
+
+            printf(">>> Situation des mouvements du compte %s\n\n", c->numero);
+            printf("Nombre total de mouvements : %d\n\n", totalMouvements);
+
+            Loading_screen ();
+            break;
+        }
+    }
+
+    if (!trouve) 
+    {
+        printf("\n>>> Erreur: aucun compte trouvé avec ce numéro.\n");
+        Sleep(2500);
+    }
+
+    // Retour au menu
+    int retour;
+    do 
+    {
+        printf("\nAppuyez sur 0 pour revenir au menu principal: ");
+        if (scanf("%d", &retour) != 1) 
+        {
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF);
+            retour = -1;
+        }
+    } while (retour != 0);
+    fflush(stdin);
+    system("cls");
+    next_stage();
+}
+
+/**************************10 consultation nombre de depot ********************/
+void situationDepot() 
+{
+    char num[6];
+    int trouve = 0;
+
+    system("cls");
+    printf(">>> Veuillez entrer le numéro du compte:\n");
+    scanf("%5s", num);
+    fflush(stdin);
+    system("cls");
+
+    for (int i = 0; i < nombrecompte; i++) 
+    {
+        compte *c = &tbcompte[i];
+        if (strcmp(c->numero, num) == 0) 
+        {
+            trouve = 1;
+
+            printf(">>> Situation des dépôts du compte %s\n\n", c->numero);
+            printf("Nombre total de dépôts : %d\n\n", c->depot);
+
+            Loading_screen();
+            break;
+        }
+    }
+
+    if (!trouve) 
+    {
+        printf("\n>>> Erreur: aucun compte trouvé avec ce numéro.\n");
+        Sleep(2500);
+    }
+
+    // Retour au menu
+    int retour;
+    do 
+    {
+        printf("\nAppuyez sur 0 pour revenir au menu principal: ");
+        if (scanf("%d", &retour) != 1) 
+        {
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF);
+            retour = -1;
+        }
+    } while (retour != 0);
+    fflush(stdin);
+    system("cls");
+    next_stage();
+}
+/************************** 11 situation des retrait d'un compte !!!! **********/
+void situationRetrait() 
+{
+    char num[6];
+    int trouve = 0;
+
+    system("cls");
+    printf(">>> Veuillez entrer le numéro du compte:\n");
+    scanf("%5s", num);
+    fflush(stdin);
+    system("cls");
+
+    for (int i = 0; i < nombrecompte; i++) 
+    {
+        compte *c = &tbcompte[i];
+        if (strcmp(c->numero, num) == 0) 
+        {
+            trouve = 1;
+
+            printf(">>> Situation des retraits du compte %s\n\n", c->numero);
+            printf("Nombre total de retraits : %d\n\n", c->retrait);
+
+            Loading_screen();
+            break;
+        }
+    }
+
+    if (!trouve) 
+    {
+        printf("\n>>> Erreur: aucun compte trouvé avec ce numéro.\n");
+        Sleep(2500);
+    }
+
+    // Retour au menu
+    int retour;
+    do 
+    {
+        printf("\nAppuyez sur 0 pour revenir au menu principal: ");
+        if (scanf("%d", &retour) != 1) 
+        {
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF);
+            retour = -1;
+        }
+    } while (retour != 0);
+    fflush(stdin);
+    system("cls");
+    next_stage();
+}
+/**************************12 situation des consultation d'un compte ************/
+
+void situationConsultation() 
+{
+    char num[6];
+    int trouve = 0;
+
+    system("cls");
+    printf(">>> Veuillez entrer le numéro du compte:\n");
+    scanf("%5s", num);
+    fflush(stdin);
+    system("cls");
+
+    for (int i = 0; i < nombrecompte; i++) 
+    {
+        compte *c = &tbcompte[i];
+        if (strcmp(c->numero, num) == 0) 
+        {
+            trouve = 1;
+
+            printf(">>> Situation des consultations du compte %s\n\n", c->numero);
+            printf("Nombre total de consultations : %d\n\n", c->consultation);
+
+            Loading_screen();
+            break;
+        }
+    }
+
+    if (!trouve) 
+    {
+        printf("\n>>> Erreur: aucun compte trouvé avec ce numéro.\n");
+        Sleep(2500);
+    }
+
+    // Retour au menu
+    int retour;
+    do 
+    {
+        printf("\nAppuyez sur 0 pour revenir au menu principal: ");
+        if (scanf("%d", &retour) != 1) 
+        {
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF);
+            retour = -1;
+        }
+    } while (retour != 0);
+    fflush(stdin);
+    system("cls");
+    next_stage();
+}
+/*************************** 13 situation global detailler des mouvement d'un compte*****/
+void situationMouvements() 
+{
+    char num[6];
+    int trouve = 0;
+
+    system("cls");
+    printf(">>> Veuillez entrer le numéro du compte:\n");
+    scanf("%5s", num);
+    fflush(stdin);
+    system("cls");
+
+    for (int i = 0; i < nombrecompte; i++) 
+    {
+        compte *c = &tbcompte[i];
+        if (strcmp(c->numero, num) == 0) 
+        {
+            trouve = 1;
+
+            int totalMouvements = c->depot + c->retrait + c->consultation;
+
+            printf(">>> Situation globale des mouvements du compte %s\n\n", c->numero);
+            printf("Nombre total de dépôts        : %d\n", c->depot);
+            printf("Nombre total de retraits      : %d\n", c->retrait);
+            printf("Nombre total de consultations : %d\n", c->consultation);
+            printf("-------------------------------------------\n");
+            printf("Somme totale des mouvements   : %d\n\n", totalMouvements);
+
+            Loading_screen();
+            break;
+        }
+    }
+
+    if (!trouve) 
+    {
+        printf("\n>>> Erreur: aucun compte trouvé avec ce numéro.\n");
+        Sleep(2500);
+    }
+
+    // Retour au menu
+    int retour;
+    do 
+    {
+        printf("\nAppuyez sur 0 pour revenir au menu principal: ");
+        if (scanf("%d", &retour) != 1) 
+        {
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF);
+            retour = -1;
+        }
+    } while (retour != 0);
+    fflush(stdin);
+    system("cls");
+    next_stage();
+}
+/************************** 14 Liste des compte cree a une periode donner !!!*****/
+void listeComptesDate() 
+{
+    int jour, mois, annee;
+    int valide = 0;
+
+    // Saisie sécurisée du mois
+    do 
+    {
+        printf(">>> Donner le mois (1-12): ");
+        if (scanf("%d", &mois) != 1 || mois < 1 || mois > 12) 
+        {
+            printf("\n>>> Erreur: veuillez entrer un mois valide.\n");
+            Sleep(2000);
+            fflush(stdin);
+            valide = 0;
+        } else valide = 1;
+    } while (!valide);
+
+    // Saisie sécurisée de l’année
+    do 
+    {
+        printf(">>> Donner l'année: ");
+        if (scanf("%d", &annee) != 1 || annee < 1900) 
+        {
+            printf("\n>>> Erreur: veuillez entrer une année valide.\n");
+            Sleep(2000);
+            fflush(stdin);
+            valide = 0;
+        } else valide = 1;
+    } while (!valide);
+
+    // Calcul année bissextile
+    int bissextile = (annee % 4 == 0 && (annee % 100 != 0 || annee % 400 == 0));
+
+    // Déterminer le nombre max de jours pour ce mois
+    int maxJour;
+    if (mois == 2) 
+    {
+        maxJour = bissextile ? 29 : 28;
+    } 
+    else if (mois == 4 || mois == 6 || mois == 9 || mois == 11) 
+    {
+        maxJour = 30;
+    } 
+    else 
+    {
+        maxJour = 31;
+    }
+
+    // Saisie sécurisée du jour
+    do {
+        printf(">>> Donner le jour (1-%d): ", maxJour);
+        if (scanf("%d", &jour) != 1 || jour < 1 || jour > maxJour) 
+        {
+            printf("\n>>> Erreur: veuillez entrer un jour valide pour ce mois.\n");
+            Sleep(2000);
+            fflush(stdin);
+            valide = 0;
+        } else valide = 1;
+    } while (!valide);
+
+    fflush(stdin);
+    system("cls");
+
+    // Conversion mois en lettres
+    char *moisNom[] = {"janvier","février","mars","avril","mai","juin",
+                       "juillet","août","septembre","octobre","novembre","décembre"};
+
+    // Calcul du jour de la semaine
+    struct tm dateInfo = {0};
+    dateInfo.tm_mday = jour;
+    dateInfo.tm_mon = mois - 1;
+    dateInfo.tm_year = annee - 1900;
+    mktime(&dateInfo);
+
+    char *joursNom[] = {"dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"};
+
+    // Compter et afficher les comptes créés ce jour-là
+    int compteur = 0;
+    for (int i = 0; i < nombrecompte; i++) 
+    {
+        compte *c = &tbcompte[i];
+        if (c->d_creation.jour == jour &&
+            c->d_creation.mois == mois &&
+            c->d_creation.annee == annee) 
+        {
+            compteur++;
+            printf("Compte %s - Propriétaire: %s %s\n", 
+                   c->numero, c->nom, c->prenom);
+            printf("Créé le %s %02d %s %d à %02d:%02d:%02d\n\n",
+                   joursNom[dateInfo.tm_wday], jour, moisNom[mois-1], annee,
+                   c->d_creation.heure, c->d_creation.minute, c->d_creation.seconde);
+            printf("-----------------------------------------------\n");       
+        }
+    }
+
+    printf("\n>>> Nombre total de comptes créés ce jour-là : %d\n\n", compteur);
+
+    Loading_screen();
+
+    // Retour au menu
+    int retour;
+    do {
+        printf("\nAppuyez sur 0 pour revenir au menu principal: ");
+        if (scanf("%d", &retour) != 1) {
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF);
+            retour = -1;
+        }
+    } while (retour != 0);
+    fflush(stdin);
+    system("cls");
+    next_stage();
+}
+
+/************************15 liste des compte cree entre deux date !!*********************/
+
+void listeComptesEntreDeuxDates() 
+{
+    int jour1, mois1, annee1;
+    int jour2, mois2, annee2;
+    int valide = 0;
+
+    // ===== Saisie de la première date =====
+    printf("===============Recherche de compte cree entre deu date !! =================\n\n");
+    printf(">>> Donnez première date (début)\n");
+
+    // Mois
+    do 
+    {
+        printf(">>> Donner le mois (1-12): ");
+        if (scanf("%d", &mois1) != 1 || mois1 < 1 || mois1 > 12) 
+        {
+            printf("\n>>> Erreur: mois invalide.\n");
+            Sleep(2000);
+            fflush(stdin);
+            valide = 0;
+        } else valide = 1;
+    } while (!valide);
+
+    // Année
+    do {
+        printf(">>> Donner l'année: ");
+        if (scanf("%d", &annee1) != 1 || annee1 < 1900) 
+        {
+            printf("\n>>> Erreur: année invalide.\n");
+            Sleep(2000);
+            fflush(stdin);
+            valide = 0;
+        } 
+        else valide = 1;
+    } while (!valide);
+
+    // Bissextile
+    int bissextile1 = (annee1 % 4 == 0 && (annee1 % 100 != 0 || annee1 % 400 == 0));
+    int maxJour1 = (mois1 == 2) ? (bissextile1 ? 29 : 28) :
+                   (mois1==4||mois1==6||mois1==9||mois1==11 ? 30 : 31);               
+
+    // Jour
+    do {
+        printf(">>> Donner le jour (1-%d): ", maxJour1);
+        if (scanf("%d", &jour1) != 1 || jour1 < 1 || jour1 > maxJour1) 
+        {
+            printf("\n>>> Erreur: jour invalide.\n");
+            Sleep(2000);
+            fflush(stdin);
+            valide = 0;
+        } 
+        else valide = 1;
+    } while (!valide);
+
+    // ===== Saisie de la deuxième date =====
+    printf("\n>>> Deuxième date (fin)\n");
+
+    // Mois
+    do 
+    {
+        printf(">>> Donner le mois (1-12): ");
+        if (scanf("%d", &mois2) != 1 || mois2 < 1 || mois2 > 12) 
+        {
+            printf("\n>>> Erreur: mois invalide.\n");
+            Sleep(2000);
+            fflush(stdin);
+            valide = 0;
+        } 
+        else valide = 1;
+    } while (!valide);
+
+    // Année
+    do 
+    {
+        printf(">>> Donner l'année: ");
+        if (scanf("%d", &annee2) != 1 || annee2 < 1900) 
+        {
+            printf("\n>>> Erreur: année invalide.\n");
+            Sleep(2000);
+            fflush(stdin);
+            valide = 0;
+        } 
+        else valide = 1;
+    } while (!valide);
+
+    // Bissextile
+    int bissextile2 = (annee2 % 4 == 0 && (annee2 % 100 != 0 || annee2 % 400 == 0));
+    int maxJour2 = (mois2 == 2) ? (bissextile2 ? 29 : 28) :
+                   (mois2==4||mois2==6||mois2==9||mois2==11 ? 30 : 31);
+
+    // Jour
+    do 
+    {
+        printf(">>> Donner le jour (1-%d): ", maxJour2);
+        if (scanf("%d", &jour2) != 1 || jour2 < 1 || jour2 > maxJour2) 
+        {
+            printf("\n>>> Erreur: jour invalide.\n");
+            Sleep(2000);
+            fflush(stdin);
+            valide = 0;
+        } 
+        else valide = 1;
+    } while (!valide);
+
+    fflush(stdin);
+    system("cls");
+
+    // Conversion mois en lettres
+    char *moisNom[] = {"janvier","février","mars","avril","mai","juin",
+                       "juillet","août","septembre","octobre","novembre","décembre"};
+    char *joursNom[] = {"dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"};
+
+    // Transformer les deux dates en time_t pour comparaison
+    struct tm debut = {0}, fin = {0};
+    debut.tm_mday = jour1; debut.tm_mon = mois1-1; debut.tm_year = annee1-1900;
+    fin.tm_mday   = jour2; fin.tm_mon   = mois2-1; fin.tm_year   = annee2-1900;
+    time_t t1 = mktime(&debut);
+    time_t t2 = mktime(&fin);
+
+    // Compter et afficher les comptes créés entre ces deux dates
+    int compteur = 0;
+    for (int i = 0; i < nombrecompte; i++) 
+    {
+        compte *c = &tbcompte[i];
+
+        struct tm creation = {0};
+        creation.tm_mday = c->d_creation.jour;
+        creation.tm_mon  = c->d_creation.mois - 1;
+        creation.tm_year = c->d_creation.annee - 1900;
+        time_t tc = mktime(&creation);
+
+        if (tc >= t1 && tc <= t2) 
+        {
+            compteur++;
+            printf("Compte %s - Propriétaire: %s %s\n", 
+                   c->numero, c->nom, c->prenom);
+            printf("Créé le %s %02d %s %d à %02d:%02d:%02d\n",
+                   joursNom[creation.tm_wday], c->d_creation.jour, moisNom[c->d_creation.mois-1], c->d_creation.annee,
+                   c->d_creation.heure, c->d_creation.minute, c->d_creation.seconde);
+            printf("-----------------------------------------------\n");
+        }
+    }
+
+    printf("\n>>> Nombre total de comptes créés entre ces deux dates : %d\n\n", compteur);
+
+    Loading_screen();
+
+    // Retour au menu
+    int retour;
+    do 
+    {
+        printf("\nAppuyez sur 0 pour revenir au menu principal: ");
+        if (scanf("%d", &retour) != 1) 
+        {
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF);
+            retour = -1;
+        }
+    } while (retour != 0);
+    fflush(stdin);
+    system("cls");
+    next_stage();
+}
 
 /*************************16 afficher tous les comptes !! *********************/
 void listeComptes() 
@@ -1508,25 +2045,108 @@ void listeComptes()
     system("cls");
     next_stage();
 }
+/************************ 17 Liste des compte en activiter !! ********************/
+
+void listeComptesActifs() 
+{
+    int compteur = 0;
+    system("cls");
+    printf(">>> Liste des comptes actifs\n\n");
+
+    for (int i = 0; i < nombrecompte; i++) 
+    {
+        compte *c = &tbcompte[i];
+        if (strcmp(c->etat, "Actif") == 0) 
+        {
+            compteur++;
+            printf("Compte %s - Propriétaire: %s %s\n", c->numero, c->nom, c->prenom);
+            printf("Type: %s | Solde: %.2lf GNF\n", c->type, c->solde);
+            printf("Créé le %02d/%02d/%d à %02d:%02d:%02d\n",
+                   c->d_creation.jour, c->d_creation.mois, c->d_creation.annee,
+                   c->d_creation.heure, c->d_creation.minute, c->d_creation.seconde);
+            printf("-----------------------------------------------\n");
+        }
+    }
+
+    printf("\n>>> Nombre total de comptes actifs : %d\n\n", compteur);
+
+    Loading_screen();
+
+    // Retour au menu
+    int retour;
+    do {
+        printf("\nAppuyez sur 0 pour revenir au menu principal: ");
+        if (scanf("%d", &retour) != 1) {
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF);
+            retour = -1;
+        }
+    } while (retour != 0);
+    fflush(stdin);
+    system("cls");
+    next_stage();
+}
 
 
+/************************ 18 Liste des compte bloquer !! ********************/
 
+void listeComptesBloques() 
+{
+    int compteur = 0;
+    system("cls");
+    printf(">>> Liste des comptes bloqués\n\n");
 
+    for (int i = 0; i < nombrecompte; i++) 
+    {
+        compte *c = &tbcompte[i];
+        if (strcmp(c->etat, "Bloqué") == 0) 
+        {
+            compteur++;
+            printf("Compte %s - Propriétaire: %s %s\n", c->numero, c->nom, c->prenom);
+            printf("Type: %s | Solde: %.2lf GNF\n", c->type, c->solde);
+            printf("Créé le %02d/%02d/%d à %02d:%02d:%02d\n",
+                   c->d_creation.jour, c->d_creation.mois, c->d_creation.annee,
+                   c->d_creation.heure, c->d_creation.minute, c->d_creation.seconde);
+            printf("-----------------------------------------------\n");
+        }
+    }
 
-/**************Fonction made by me**********************/
+    printf("\n>>> Nombre total de comptes bloqués : %d\n\n", compteur);
+
+    Loading_screen();
+
+    // Retour au menu
+    int retour;
+    do 
+    {
+        printf("\nAppuyez sur 0 pour revenir au menu principal: ");
+        if (scanf("%d", &retour) != 1) 
+        {
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF);
+            retour = -1;
+        }
+        
+    } while (retour != 0);
+    fflush(stdin);
+    system("cls");
+    next_stage();
+}
+/************************ Fin des fonction du menu !!!!!!! **************************/
+
 
 void Loading_screen () //ecran de chargement
 {
-printf("9"); Sleep(1000); printf("\b \b"); 
-printf("8"); Sleep(1000); printf("\b \b"); 
-printf("7"); Sleep(1000); printf("\b \b"); 
-printf("6"); Sleep(1000); printf("\b \b"); 
-printf("5"); Sleep(1000); printf("\b \b"); 
-printf("4"); Sleep(1000); printf("\b \b"); 
-printf("3"); Sleep(1000); printf("\b \b");
-printf("2"); Sleep(1000); printf("\b \b");
-printf("1"); Sleep(1000); printf("\b \b");
-printf("0"); Sleep(0500); printf("\b \b");
+printRaw("9"); Sleep(1000); printRaw("\b \b"); 
+printRaw("8"); Sleep(1000); printRaw("\b \b"); 
+printRaw("7"); Sleep(1000); printRaw("\b \b"); 
+printRaw("6"); Sleep(1000); printRaw("\b \b"); 
+printRaw("5"); Sleep(1000); printRaw("\b \b"); 
+printRaw("4"); Sleep(1000); printRaw("\b \b"); 
+printRaw("3"); Sleep(1000); printRaw("\b \b");
+printRaw("2"); Sleep(1000); printRaw("\b \b");
+printRaw("1"); Sleep(1000); printRaw("\b \b");
+printRaw("0"); Sleep(0500); printRaw("\b \b");
 
 }
 
@@ -1536,4 +2156,42 @@ system("cls");
 printf("Etape suivante ...");
 Sleep(1500);
 system("cls");
+}
+
+//centrage
+
+void printCenter(const char *format, ...) 
+{
+    char buffer[1024];
+    va_list args;
+    va_start(args, format);
+    vsnprintf(buffer, sizeof(buffer), format, args);
+    va_end(args);
+
+    // largeur console
+    CONSOLE_SCREEN_BUFFER_INFO csbi;
+    GetConsoleScreenBufferInfo(GetStdHandle(STD_OUTPUT_HANDLE), &csbi);
+    int columns = csbi.srWindow.Right - csbi.srWindow.Left + 1;
+
+    int x = (columns - (int)strlen(buffer)) / 2;
+    if (x < 0) x = 0;
+
+    // position curseur
+    COORD coord;
+    coord.X = x;
+    coord.Y = csbi.dwCursorPosition.Y;
+    SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), coord);
+
+    //  utiliser vprintf directement pour éviter la macro
+    fprintf(stdout, "%s\n", buffer);
+}
+
+// fonction (pas centrée)
+
+void printRaw(const char *format, ...) 
+{
+    va_list args;
+    va_start(args, format);
+    vprintf(format, args); // vrai printf
+    va_end(args);
 }

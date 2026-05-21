@@ -4,9 +4,10 @@ int main ()
 
 {
 
-    setlocale(LC_ALL,"FR_fr.UTF8"); // gestion du français
-    
-    system("color 0A"); // texte vert
+    SetConsoleOutputCP(65001);           // force la sortie UTF‑8
+    SetConsoleCP(65001);                 // force la saisie UTF‑8
+    setlocale(LC_ALL, "fr_FR.UTF-8");    // locale française UTF‑8
+    system("color 0A");
 
     printf("=====================================\n");
     printf("   Bienvenue Chez GuyMaito Bank\n");
