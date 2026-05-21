@@ -358,7 +358,7 @@ void menu()
                 printf("Situation globale des mouvement d'un compte >>>\n");
                 Sleep(1500);
                 system("cls");
-                        void situationMouvements();
+                        situationMouvements();
                 printf("retour vers le menu principale veuillez patienter !! >>>\n");
                 Sleep(1500);
                 system("cls");        
@@ -741,7 +741,7 @@ Sleep(2000);
 system("cls");
 printf(">>>>> Compte cree avec succes merci d'avoir choisie GuyBank !!\n");
 Sleep(2500);
-next_stage();
+//next_stage();
 
 }
 
@@ -1272,7 +1272,7 @@ void depot()
                                 if (i > 0) 
                                 {
                                     i -= 2;
-                                    printf("\b \b"); // Backspace
+                                    printRaw("\b \b"); // Backspace
                                 }
                             }
                             else 
@@ -1281,15 +1281,15 @@ void depot()
                                 if (isalpha(touch) || isspace(touch)) 
                                 {
                                     c->nom[i] = touch;
-                                    printf("%c", touch);
+                                    printRaw("%c", touch);
                                 } 
 
                                 else 
                                 {
                                     // caractère interdit on ignore
-                                    printf("X");
+                                    printRaw("X");
                                     Sleep(0700);
-                                    printf("\b \b");
+                                    printRaw("\b \b");
                                     i--; // on recule l’index pour réécrire à la même position
                                 }
                             }
@@ -1314,7 +1314,7 @@ void depot()
                             if (i > 0) 
                             {
                                 i -= 2;
-                                printf("\b \b"); // Backspace
+                                printRaw("\b \b"); // Backspace
                             }
                         }
                         else {
@@ -1322,15 +1322,15 @@ void depot()
                             if (isalpha(touch) || isspace(touch)) 
                             {
                                 c->prenom[i] = touch;
-                                printf("%c", touch);
+                                printRaw("%c", touch);
                             } 
 
                             else 
                             {
                                 // caractère interdit on ignore
-                                printf("X");
+                                printRaw("X");
                                 Sleep(0700);
-                                printf("\b \b");
+                                printRaw("\b \b");
                                 i--; // on recule l’index pour réécrire à la même position
                             }
                         }
@@ -2158,7 +2158,7 @@ Sleep(1500);
 system("cls");
 }
 
-//centrage
+//centrage ********************************************
 
 void printCenter(const char *format, ...) 
 {
