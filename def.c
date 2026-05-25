@@ -14,7 +14,7 @@ void login ()
 
     do 
     {
-    printf("Donner le nom d'utilisateur\n\n");
+    printf("=============== Donner le nom d'utilisateur: ===============\n\n");
 
     for (int i=0 ; i<20;i++)
     {
@@ -46,10 +46,10 @@ void login ()
 
         
     }
-
     printRaw("\n");
+    fflush(stdin);
 
-    printf("Donner le mot de passe :\n\n");
+    printf("=============== Donner le mot de passe: ===============\n\n");
 
     for (int i=0 ; i<20;i++)
     {
@@ -83,6 +83,7 @@ void login ()
         
     }
     printRaw("\n");
+    fflush(stdin);
 
     if (strcmp(username,"Admin")!=0 || strcmp(password,"Groupe4")!=0)
     {
@@ -478,9 +479,10 @@ void creationCompte ()
     compteclient->d_creation.heure  = infoTemps->tm_hour;
     compteclient->d_creation.minute = infoTemps->tm_min;
     compteclient->d_creation.seconde= infoTemps->tm_sec;
-printf("===============Nous somme le %02d/%02d/%d et il est: %02d:%02d:%02d=====================\n\n",compteclient->d_creation.jour,compteclient->d_creation.mois,compteclient->d_creation.annee,compteclient->d_creation.heure,compteclient->d_creation.minute,compteclient->d_creation.seconde);
+printf("===============Nous somme le %02d/%02d/%d et il est: %02d:%02d =====================\n\n",compteclient->d_creation.jour,compteclient->d_creation.mois,compteclient->d_creation.annee,compteclient->d_creation.heure,compteclient->d_creation.minute);
     //nom de famille !!
-    printf("====================Veiller entrer votre nom de famille.====================\n");
+    fflush(stdin);
+    printf("====================Veiller entrer votre nom de famille.====================\n\n");
     printf("NB: Les caractere spesiaux ne sont pas autoriser !!\n\n");
     char touch;
     for (int i = 0; i < NOM; i++) 
@@ -526,11 +528,13 @@ printf("===============Nous somme le %02d/%02d/%d et il est: %02d:%02d:%02d=====
         }
     }
 }
+    fflush(stdin);
     next_stage();
 //prenom de l'utilisateur !!
 
-printf("====================Veiller entrer votre (ou vos) prenom(s).====================\n");
+printf("====================Veiller entrer votre (ou vos) prenom(s).====================\n\n");
     printf("NB: Les caractere spesiaux ne sont pas autoriser !!\n\n");
+
     for (int i = 0; i < PRENOM; i++) 
     {
     touch = getch();
@@ -574,6 +578,7 @@ printf("====================Veiller entrer votre (ou vos) prenom(s).============
     }
 }
 next_stage();
+fflush(stdin);
 
         //Numero du compte ******************
 char saisie[10]; // buffer plus grand pour éviter débordement
@@ -583,9 +588,10 @@ do
 {
     valide = 1;
     system("cls");
-    printf("========== Donner un numéro de compte!! ===============\n\n");
+    printf("=============== Donner un numéro de compte!! ==============\n\n");
     printf("NB: le format est Axxxx avec x des chiffres uniquement !!\n");
-    printf(">>> Entrez les 4 chiffres: A");
+    printf(">>> Entrez les 4 chiffres:\n");
+    printRaw("A");
 
     // Lecture sécurisée avec fgets
     fflush(stdin); // vider le buffer avant lecture
@@ -1668,15 +1674,17 @@ void situationConsultation()
 /*************************** 13 situation global detailler des mouvement d'un compte*****/
 void situationMouvements() 
 {
-    char num[6];
+    char num[12];
+    char saisie[10];
     int trouve = 0;
 
     system("cls");
-    printf(">>> Veuillez entrer le numéro du compte:\n");
-    scanf("%5s", num);
-    fflush(stdin);
+    printf(">>> Veuillez entrer le numéro du compte:\n\n");
+    printRaw("A");
+    scanf("%9s",saisie);
+    sprintf(num, "A%s", saisie);
     system("cls");
-
+    fflush(stdin);
     for (int i = 0; i < nombrecompte; i++) 
     {
         compte *c = &tbcompte[i];
@@ -2019,13 +2027,13 @@ void listeComptes()
     {
         compte *c = &tbcompte[i];
         printf("---------------------------------------------------------------\n");
-        printf("Numéro de compte : %s\n", c->numero);
-        printf("Nom              : %s\n", c->nom);
-        printf("Prénom           : %s\n", c->prenom);
-        printf("Type             : %s\n", c->type);
-        printf("Solde            : %.2lf GNF\n", c->solde);
-        printf("État             : %s\n", c->etat);
-        printf("Date de création : %02d/%02d/%d %02d:%02d:%02d\n",
+        printf("Numéro de compte: %s\n", c->numero);
+        printf("Nom: %s\n", c->nom);
+        printf("Prénom: %s\n", c->prenom);
+        printf("Type: %s\n", c->type);
+        printf("Solde: %.2lf GNF\n", c->solde);
+        printf("État: %s\n", c->etat);
+        printf("Date de création: %02d/%02d/%d %02d:%02d:%02d\n",
                c->d_creation.jour, c->d_creation.mois, c->d_creation.annee,
                c->d_creation.heure, c->d_creation.minute, c->d_creation.seconde);
     }
