@@ -1630,6 +1630,7 @@ void situationConsultation()
 
     system("cls");
     printf(">>> Veuillez entrer le numéro du compte:\n");
+    
     scanf("%5s", num);
     fflush(stdin);
     system("cls");
