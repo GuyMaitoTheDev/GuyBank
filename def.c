@@ -757,14 +757,18 @@ Sleep(2500);
 void depot() 
 {
     char num[6];
+    char saisie[10];
     double montant;
     int trouve;
 
     do {
         trouve = 0;
         system("cls");
-        printf(">>> Veuillez entrer le numéro du compte:\n");
-        scanf("%5s", num); // limite à 5 caractères + '\0'
+        printf(">>> Veuillez entrer le numéro du compte:\n\n");
+        printRaw("A");
+        scanf("%s",saisie); // limite à 5 caractères + '\0'
+        sprintf(num,"A%s",saisie);
+        fflush(stdin);
         system("cls");
         // Parcours du tableau pour chercher le compte
         for (int i = 0; i < nombrecompte; i++) 
@@ -780,6 +784,12 @@ void depot()
             Sleep(3000);
             return; // on arrête la fonction
         }
+
+        // Affichage des infos du compte avant dépôt
+        printf("\n>>> Informations du compte sélectionné:\n");
+        printf("Propriétaire : %s %s\n", c->nom, c->prenom);
+        printf("Numéro : %s\n", c->numero);
+        printf("Solde actuel : %.2lf GNF\n\n", c->solde);
 
                 // Saisie sécurisée du montant
                 do {
@@ -853,20 +863,25 @@ void depot()
 
     system("cls");
     next_stage();
+    fflush(stdin);
 }
 
   /******************** 3 Faire un retrait !!************************/
     void retrait() 
     {
         char num[6];          // numéro de compte saisi
+        char saisie [10];
         double montant;       // montant demandé
         int trouve;           // indicateur si le compte existe
 
     do {
         trouve = 0;       // réinitialisation avant chaque recherche
         system("cls");
-        printf(">>> Veuillez entrer le numéro du compte:\n");
-        scanf("%5s", num); // lecture sécurisée (max 5 caractères)
+        printf(">>> Veuillez entrer le numéro du compte:\n\n");
+        printRaw("A");
+        scanf("%s",saisie);
+        sprintf(num,"A%s",saisie);
+        fflush(stdin);
         system("cls");
 
         // Parcours de tous les comptes
@@ -883,6 +898,12 @@ void depot()
             Sleep(3000);
             return; // on arrête la fonction
         }
+
+        // Affichage des infos du compte avant dépôt
+        printf("\n>>> Informations du compte sélectionné:\n\n");
+        printf("Propriétaire : %s %s\n", c->nom, c->prenom);
+        printf("Numéro       : %s\n", c->numero);
+        printf("Solde actuel : %.2lf GNF\n\n", c->solde);
 
                 // Vérification du type épargne et limite de retraits
                 if (strcmp(c->type, "Epargne") == 0 && c->retrait >= 15) 
@@ -1007,6 +1028,7 @@ void depot()
 
     system("cls");
     next_stage();
+    fflush(stdin);
 }
 /************************** 4 Coonsultation solde compte !!***********************/
     void consultation() 
