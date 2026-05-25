@@ -512,7 +512,7 @@ printf("===============Nous somme le %02d/%02d/%d et il est: %02d:%02d =========
     else 
     {
         // Vérification : uniquement lettres ou espace
-        if (isalpha(touch) || isspace(touch)) 
+        if (isalpha(touch) || isspace(touch)|| strchr("éèêëàâäîïôöùûüçÉÈÊËÀÂÄÎÏÔÖÙÛÜÇ", touch)) 
         {
             compteclient->nom[i] = touch;
             printRaw("%c", touch);
@@ -561,7 +561,7 @@ printf("====================Veiller entrer votre (ou vos) prenom(s).============
     }
     else {
         // Vérification : uniquement lettres ou espace
-        if (isalpha(touch) || isspace(touch)) 
+        if (isalpha(touch) || isspace(touch)|| strchr("éèêëàâäîïôöùûüçÉÈÊËÀÂÄÎÏÔÖÙÛÜÇ", touch)) 
         {
             compteclient->prenom[i] = touch;
             printRaw("%c", touch);
@@ -1033,7 +1033,8 @@ void depot()
 /************************** 4 Coonsultation solde compte !!***********************/
     void consultation() 
     {
-    char num[6];      // numéro de compte saisi
+    char num[6]; 
+    char saisie[10];     // numéro de compte saisi
     int trouve;       // indicateur si le compte existe
 
     do 
@@ -1041,9 +1042,11 @@ void depot()
         trouve = 0;
         system("cls");
         printf(">>> Veuillez entrer le numéro du compte:\n");
-        scanf("%5s", num); // lecture sécurisée (max 5 caractères)
+        printRaw("A");
+        scanf("%9s",saisie);
+        sprintf(num, "A%s", saisie);
         system("cls");
-
+        fflush(stdin);
         // Parcours de tous les comptes
         for (int i = 0; i < nombrecompte; i++) 
         {
@@ -1129,12 +1132,16 @@ void depot()
     void bloquage() 
     {
     char num[6];
+    char saisie[10];
     int trouve = 0;
 
     system("cls");
     printf(">>> Veuillez entrer le numéro du compte à bloquer:\n");
-    scanf("%5s", num);
+    printRaw("A");
+    scanf("%9s",saisie);
+    sprintf(num, "A%s", saisie);
     system("cls");
+    fflush(stdin);
 
     for (int i = 0; i < nombrecompte; i++) 
     {
@@ -1168,11 +1175,15 @@ void depot()
             {
                 strcpy(c->etat, "Bloqué");
                 printf("\n>>> Le compte %s a été bloqué avec succès.\n", c->numero);
-            } else {
+                
+            } 
+            else 
+            {
                 printf("\n>>> Action annulée, retour au menu.\n");
             }
 
             Sleep(2500);
+            fflush(stdin);
             return;
         }
     }
@@ -1190,12 +1201,16 @@ void depot()
     void activation() 
     {
     char num[6];
+    char saisie[10];
     int trouve = 0;
 
     system("cls");
     printf(">>> Veuillez entrer le numéro du compte à activer:\n");
-    scanf("%5s", num);
+    printRaw("A");
+    scanf("%9s",saisie);
+    sprintf(num, "A%s", saisie);
     system("cls");
+    fflush(stdin);
 
     for (int i = 0; i < nombrecompte; i++) 
     {
@@ -1250,13 +1265,16 @@ void depot()
     void modification() 
     {
     char num[6];
+    char saisie[10];
     int trouve = 0;
 
     system("cls");
     printf(">>> ======Veuillez entrer le numéro du compte à modifier: =======\n\n");
-    scanf("%5s", num);
+    printRaw("A");
+    scanf("%9s",saisie);
+    sprintf(num, "A%s", saisie);
     system("cls");
-
+    fflush(stdin);
     for (int i = 0; i < nombrecompte; i++) 
     {
         compte *c = &tbcompte[i];
@@ -1306,7 +1324,7 @@ void depot()
                             else 
                             {
                                 // Vérification : uniquement lettres ou espace
-                                if (isalpha(touch) || isspace(touch)) 
+                                if (isalpha(touch) || isspace(touch)|| strchr("éèêëàâäîïôöùûüçÉÈÊËÀÂÄÎÏÔÖÙÛÜÇ", touch)) 
                                 {
                                     c->nom[i] = touch;
                                     printRaw("%c", touch);
@@ -1323,6 +1341,7 @@ void depot()
                             }
                         }
                         printf("\n>>> Nom modifié avec succès.\n");
+                        fflush(stdin);
                         break;
                     case 2:
                         printf(">>> Nouveau prénom:\n\n");
@@ -1347,7 +1366,7 @@ void depot()
                         }
                         else {
                             // Vérification : uniquement lettres ou espace
-                            if (isalpha(touch) || isspace(touch)) 
+                            if (isalpha(touch) || isspace(touch)|| strchr("éèêëàâäîïôöùûüçÉÈÊËÀÂÄÎÏÔÖÙÛÜÇ", touch)) 
                             {
                                 c->prenom[i] = touch;
                                 printRaw("%c", touch);
@@ -1364,6 +1383,7 @@ void depot()
                         }
                     }
                         printf("\n>>> Prenom modifié avec succès.\n");
+                        fflush(stdin);
                         break;
                     case 3:
                         printf(">>> Nouvelle adresse (max 30 caractères):\n");
@@ -1371,6 +1391,7 @@ void depot()
                         fgets(c->adresse, sizeof(c->adresse), stdin);
                         c->adresse[strcspn(c->adresse, "\n")] = '\0';
                         printf("\n>>> Adresse modifiée avec succès.\n");
+                        fflush(stdin);
                         break;
                     case 4:
                         {
@@ -1392,10 +1413,12 @@ void depot()
                             } while (typeChoix != 1 && typeChoix != 2);
                             printf("\n>>> Type de compte modifié avec succès.\n");
                         }
+                        fflush(stdin);
                         break;
                     case 0:
                         printf("\n>>> Retour au menu principal...\n");
                         Sleep(1500);
+                        fflush(stdin);
                         break;
                     default:
                         fflush(stdin);
@@ -1418,19 +1441,23 @@ void depot()
         printf("\n>>> Erreur: aucun compte trouvé avec ce numéro.\n");
         Sleep(2500);
     }
+    fflush(stdin);
 }
 
 /************************** 8 suppression de compte !!!!**********************/
     void suppression() 
     {
     char num[6];
+    char saisie[10];
     int trouve = 0;
 
     system("cls");
     printf(">>> Veuillez entrer le numéro du compte à supprimer:\n");
-    scanf("%5s", num); // lecture sécurisée
-    fflush(stdin);
+    printRaw("A");
+    scanf("%9s",saisie);
+    sprintf(num, "A%s", saisie);
     system("cls");
+    fflush(stdin);
 
     for (int i = 0; i < nombrecompte; i++) 
     {
@@ -1474,12 +1501,13 @@ void depot()
                 }
 
                 printf("\n>>> Le compte %s a été supprimé avec succès.\n", num);
+                fflush(stdin);
             } 
             else 
             {
                 printf("\n>>> Suppression annulée.\n");
             }
-
+            fflush(stdin);
             Sleep(2500);
             return;
         }
@@ -1496,13 +1524,16 @@ void depot()
     void situationCompte() 
     {
     char num[6];
+    char saisie[10];
     int trouve = 0;
 
     system("cls");
     printf(">>> Veuillez entrer le numéro du compte:\n");
-    scanf("%5s", num);
-    fflush(stdin);
+    printRaw("A");
+    scanf("%9s",saisie);
+    sprintf(num, "A%s", saisie);
     system("cls");
+    fflush(stdin);
 
     for (int i = 0; i < nombrecompte; i++) 
     {
@@ -1549,13 +1580,16 @@ void depot()
 void situationDepot() 
 {
     char num[6];
+    char saisie[10];
     int trouve = 0;
 
     system("cls");
     printf(">>> Veuillez entrer le numéro du compte:\n");
-    scanf("%5s", num);
-    fflush(stdin);
+    printRaw("A");
+    scanf("%9s",saisie);
+    sprintf(num, "A%s", saisie);
     system("cls");
+    fflush(stdin);
 
     for (int i = 0; i < nombrecompte; i++) 
     {
@@ -1598,13 +1632,16 @@ void situationDepot()
 void situationRetrait() 
 {
     char num[6];
+    char saisie[10];
     int trouve = 0;
 
     system("cls");
     printf(">>> Veuillez entrer le numéro du compte:\n");
-    scanf("%5s", num);
-    fflush(stdin);
+    printRaw("A");
+    scanf("%9s",saisie);
+    sprintf(num, "A%s", saisie);
     system("cls");
+    fflush(stdin);
 
     for (int i = 0; i < nombrecompte; i++) 
     {
@@ -1648,14 +1685,16 @@ void situationRetrait()
 void situationConsultation() 
 {
     char num[6];
+    char saisie[10];
     int trouve = 0;
 
     system("cls");
     printf(">>> Veuillez entrer le numéro du compte:\n");
-    
-    scanf("%5s", num);
-    fflush(stdin);
+    printRaw("A");
+    scanf("%9s",saisie);
+    sprintf(num, "A%s", saisie);
     system("cls");
+    fflush(stdin);
 
     for (int i = 0; i < nombrecompte; i++) 
     {
@@ -1856,7 +1895,8 @@ void listeComptesDate()
     int retour;
     do {
         printf("\nAppuyez sur 0 pour revenir au menu principal: ");
-        if (scanf("%d", &retour) != 1) {
+        if (scanf("%d", &retour) != 1) 
+        {
             int ch;
             while ((ch = getchar()) != '\n' && ch != EOF);
             retour = -1;
