@@ -24,6 +24,11 @@ void login ()
         i--;
         continue;
     } 
+    if (touch == 8 && i ==0 )
+        {
+            i--;
+            continue;
+        }
         
        else if(touch == 13)
         {
@@ -59,7 +64,13 @@ void login ()
         i--;
         continue;
     } 
-        
+    
+        if (touch == 8 && i ==0 )
+        {
+            i--;
+            continue;
+        }
+
        else if(touch == 13)
         {
             password[i]='\0';
@@ -495,6 +506,13 @@ printf("===============Nous somme le %02d/%02d/%d et il est: %02d:%02d =========
         continue;
     } 
 
+    if (touch == 8 && i ==0 )
+    {
+        i--;
+        continue;
+    } 
+
+
    else if (touch == 13) 
     { 
         compteclient->nom[i] = '\0'; // Entrée
@@ -545,6 +563,13 @@ printf("====================Veiller entrer votre (ou vos) prenom(s).============
         continue;
     } 
 
+    if (touch == 8 && i ==0 )
+    {
+        i--;
+        continue;
+    } 
+
+
     else if (touch == 13 ) 
     { 
         compteclient->prenom[i] = '\0'; // Entrée
@@ -590,6 +615,7 @@ do
     system("cls");
     printf("=============== Donner un numéro de compte!! ==============\n\n");
     printf("NB: le format est Axxxx avec x des chiffres uniquement !!\n");
+    printf("Exemple: A1401\n");
     printf(">>> Entrez les 4 chiffres:\n");
     printRaw("A");
 
@@ -1287,10 +1313,10 @@ void depot()
             {
                 // Affichage des infos avec numéros
                 printf(">>>======= Informations du compte %s:========\n", c->numero);
-                printf("1 - Nom          : %s\n", c->nom);
-                printf("2 - Prénom       : %s\n", c->prenom);
-                printf("3 - Adresse      : %s\n", c->adresse);
-                printf("4 - Type         : %s\n", c->type);
+                printf("1 - Nom : %s\n", c->nom);
+                printf("2 - Prénom: %s\n", c->prenom);
+                printf("3 - Adresse: %s\n", c->adresse);
+                printf("4 - Type: %s\n", c->type);
                 printf("0 - Retour menu\n");
 
                 printf("\n>>> Choisissez l’élément à modifier:\n\n");
@@ -1307,11 +1333,26 @@ void depot()
                             {
                             touch = getch();
 
+
+                            if (touch == 13 && i ==0 )
+                                {
+                                    i--;
+                                    continue;
+                                } 
+
+                            if (touch == 8 && i ==0 )
+                                {
+                                    i--;
+                                    continue;
+                                } 
+
                             if (touch == 13) 
                             { 
                                 c->nom[i] = '\0'; // Entrée
                                 break;
-                            }
+                            }    
+    
+
 
                             else if (touch == 8) 
                             { 
@@ -1349,6 +1390,18 @@ void depot()
                         for (int i = 0; i < PRENOM; i++) 
                         {
                         touch = getch();
+
+                        if (touch == 8 && i ==0 )
+                                {
+                                    i--;
+                                    continue;
+                                }
+
+                        if (touch == 13 && i ==0 )
+                                {
+                                    i--;
+                                    continue;
+                                }        
 
                         if (touch == 13) 
                         { 
