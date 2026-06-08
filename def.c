@@ -14,7 +14,7 @@ void login ()
 
     do 
     {
-    printf("=============== Donner le nom d'utilisateur: ===============\n\n");
+    printf("=============== Donner le nom d'utilisateur: =============\n\n");
 
     for (int i=0 ; i<20;i++)
     {
@@ -54,7 +54,7 @@ void login ()
     printRaw("\n");
     fflush(stdin);
 
-    printf("=============== Donner le mot de passe: ===============\n\n");
+    printf("=============== Donner le mot de passe: ==================\n\n");
 
     for (int i=0 ; i<20;i++)
     {
@@ -2284,38 +2284,26 @@ system("cls");
 
 //centrage ********************************************
 
-void printCenter(const char *format, ...) 
+void printCenter(const char *format, ...)
 {
-    char buffer[1024];
     va_list args;
     va_start(args, format);
-    vsnprintf(buffer, sizeof(buffer), format, args);
+
+    // Trois tabulations avant chaque affichage
+    printRaw("\t\t\t");
+
+    // Affiche le texte formaté avec les arguments
+    vprintf(format, args);
+
     va_end(args);
-
-    // largeur console
-    CONSOLE_SCREEN_BUFFER_INFO csbi;
-    GetConsoleScreenBufferInfo(GetStdHandle(STD_OUTPUT_HANDLE), &csbi);
-    int columns = csbi.srWindow.Right - csbi.srWindow.Left + 1;
-
-    int x = (columns - (int)strlen(buffer)) / 2;
-    if (x < 0) x = 0;
-
-    // position curseur
-    COORD coord;
-    coord.X = x;
-    coord.Y = csbi.dwCursorPosition.Y;
-    SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), coord);
-
-    //  utiliser vprintf directement pour éviter la macro
-    fprintf(stdout, "%s\n", buffer);
 }
 
 // fonction (pas centrée)
 
-void printRaw(const char *format, ...) 
+void printRaw(const char *format, ...)
 {
     va_list args;
     va_start(args, format);
-    vprintf(format, args); // vrai printf
+    vprintf(format, args);  // utilise le vrai printf interne
     va_end(args);
 }
