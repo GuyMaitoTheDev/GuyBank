@@ -9,6 +9,7 @@
 #include <conio.h>
 #include <ctype.h>
 #include <time.h>
+#include <stdarg.h>
 // constente de compte
 #define MAX  5000
 #define NOM 15
