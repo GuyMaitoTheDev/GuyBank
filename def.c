@@ -1907,7 +1907,7 @@ void listeComptesDate()
     dateInfo.tm_mday = jour;
     dateInfo.tm_mon = mois - 1;
     dateInfo.tm_year = annee - 1900;
-    mktime(&dateInfo);
+    mktime(&dateInfo); //converti dateinfo en time_t 
 
     char *joursNom[] = {"dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"};
 
@@ -2064,11 +2064,11 @@ void listeComptesEntreDeuxDates()
     char *joursNom[] = {"dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"};
 
     // Transformer les deux dates en time_t pour comparaison
-    struct tm debut = {0}, fin = {0};
+    struct tm debut = {0}, fin = {0}; // initialisation a zero pour eviter des donner aleatoire
     debut.tm_mday = jour1; debut.tm_mon = mois1-1; debut.tm_year = annee1-1900;
     fin.tm_mday   = jour2; fin.tm_mon   = mois2-1; fin.tm_year   = annee2-1900;
     time_t t1 = mktime(&debut);
-    time_t t2 = mktime(&fin);
+    time_t t2 = mktime(&fin); //convertion en time_t
 
     // Compter et afficher les comptes créés entre ces deux dates
     int compteur = 0;
