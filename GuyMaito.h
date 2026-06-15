@@ -6,10 +6,10 @@
 #include <windows.h>
 #include <string.h>
 #include <locale.h>
-#include <conio.h>
-#include <ctype.h>
+#include <conio.h> // pour gerer les entre / sortie (windows)
+#include <ctype.h> // test et transformation de carracteres
 #include <time.h>
-#include <stdarg.h>
+#include <stdarg.h> // permet de creer des fonction avec argument varuiable !! (Fonction by me)
 // constente de compte
 #define MAX  5000
 #define NOM 15
@@ -17,7 +17,7 @@
 #define TYPE 8
 #define ADRESSE 30
 #define ETAT 8
-#define printf(...) printCenter(__VA_ARGS__)
+#define printf(...) printCenter(__VA_ARGS__) // __VA_ARGS__ repressente tout les argument passer a la fonction
 
 //fin constente de compte
 
@@ -81,8 +81,8 @@ typedef struct
  void next_stage();
 
  // centrage affichage !!
- void printCenter(const char *format, ...);
- void printRaw(const char *format, ...); // pour afficher sans centrage
+ void printCenter(const char *format, ...); // prend en argument une chaine de caractere constente
+ void printRaw(const char *format, ...); // (...) le nombre d'argument de la fonction est variable
 
 
 #endif
