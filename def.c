@@ -9,7 +9,7 @@
 void login ()
 {
     char username [20]="";
-    char password [20]=""; // "" remplis le tableau de caractere null "\0" c'est une securite
+    char password [20]="";
     char touch;
 
     do 
@@ -96,7 +96,7 @@ void login ()
     printRaw("\n");
     fflush(stdin);
 
-    if (strcmp(username,"Admin")!=0 || strcmp(password,"Groupe4")!=0)
+    if (strcmp(username,"Admin")!=0 || strcmp(password,"Groupe4")!=0) // retourne 0 si les deux chaine sont vrai
     {
         system("cls");
         printf("Nom d'utilisateur ou mot de passe incorrecte\n\n");
@@ -120,15 +120,7 @@ void menu()
      /***************Menbre du groupe !!!!! ************************/  
             printf("===================== GuyBank by: ======================\n\n");
             Sleep(0500);
-            printf("===== 1) Kone Doyeri Ousmane Chiaka (Chef): 2301100\n");
-            Sleep(1000);
-            printf("===== 2) Amadou Diallo: 2500891\n");
-            Sleep(1000);
-            printf("===== 3) OUMOU KOULTOUMY BALDE: 2500835\n");
-            Sleep(1000);
-            printf("===== 4) Abdourahamane I Balde: 2500984\n");
-            Sleep(1000);
-            printf("===== 5) Doussou Baldé: 2500771\n");
+            printf("===== 1) Kone Doyeri Ousmane Chiaka (Chef): 2301100 (GuyMaito TheDev).\n");
             Sleep(1000);
             printf("Ceci est un projet de Bank App qui permet a un Admin X d'en faire la gestion !!\n");
             Sleep(0500);
@@ -139,7 +131,7 @@ void menu()
     /***************Fin de la description du programme !!!!! ************************/  
         
             int choix;
-            char buffer[10]; // buffer pour la saisie
+            char buffer[10]; // buffer pour la saisie securiser
         do {    
         a : printf("==================== Menu principale ==================== \n\n");
             printf("#1-Creation de compte.\n");
@@ -165,13 +157,13 @@ void menu()
             /*******secu choix du menu *******/
     printf("Votre choix:\n");
 
-    if (fgets(buffer, sizeof(buffer), stdin) == NULL) 
+    if (fgets(buffer, sizeof(buffer), stdin) == NULL)  // lecture de la saisie !!
     {
         choix = -1;
         continue;
     }
 
-    buffer[strcspn(buffer, "\n")] = '\0'; // Supprimer le \n
+    buffer[strcspn(buffer, "\n")] = '\0'; // Supprimer le \n dans buffer
 
     // Vérifier si la saisie est vide (Entrée seule)
     if (strlen(buffer) == 0) 
@@ -663,7 +655,7 @@ do
     int existe = 0;
     for (int i = 0; i < nombrecompte - 1; i++) 
     {
-        if (strcmp(tbcompte[i].numero, compteclient->numero) == 0) 
+        if (strcmp(tbcompte[i].numero, compteclient->numero) == 0) // compare la nouvelle saisie avec les saisie enregistré
         {
             existe = 1;
             break;
@@ -677,7 +669,7 @@ do
         valide = 0;
     }
 
-} while (!valide);
+} while (!valide); // faux
 
 printf("\n>>> Numéro de compte enregistré: %s\n", compteclient->numero);
 Sleep(2000);
@@ -751,8 +743,8 @@ next_stage();
     //adresse du proprio***************
 do {
     system("cls");
-    printf("====================Veuillez entrer l'adresse du propriétaire du compte====================\n\n");
-    printf("NB: Maximum 30 caractères autorisés.\n\n");
+    printf("================Veuillez entrer l'adresse du propriétaire du compte==================\n\n");
+    printf("             NB: Uniquement les 30 premier caractères seront enregistré.\n\n");
 
     fflush(stdin); // vider le buffer avant lecture
     fgets(compteclient->adresse, sizeof(compteclient->adresse), stdin);
@@ -766,6 +758,7 @@ do {
         Sleep(2000);
     }
 
+
 } while (strlen(compteclient->adresse) > ADRESSE);
 
 printf("\n>>> Adresse enregistrée: %s\n", compteclient->adresse);
@@ -776,7 +769,6 @@ Sleep(2500);
 //next_stage();
 
 }
-
 
 /********************** 2 Faire un depot !!************************/
 
@@ -880,7 +872,8 @@ void depot()
     int retour;
     do {
         printf("\nAppuyez sur 0 pour revenir au menu principal: ");
-        if (scanf("%d", &retour) != 1) {
+        if (scanf("%d", &retour) != 1) 
+        {
             int ch;
             while ((ch = getchar()) != '\n' && ch != EOF);
             retour = -1; // force la boucle à recommencer
@@ -1154,7 +1147,6 @@ void depot()
 }
 
 /************************* 5 Bloque un compte !! *************************/
-
     void bloquage() 
     {
     char num[6];
@@ -1220,8 +1212,6 @@ void depot()
         Sleep(2500);
     }
 }
-
-
 
 /************************* 6 Activation d'un compte !! ********************/
     void activation() 
@@ -1961,7 +1951,6 @@ void listeComptesDate()
 }
 
 /************************15 liste des compte cree entre deux date !!*********************/
-
 void listeComptesEntreDeuxDates() 
 {
     int jour1, mois1, annee1;
@@ -2170,7 +2159,6 @@ void listeComptes()
     next_stage();
 }
 /************************ 17 Liste des compte en activiter !! ********************/
-
 void listeComptesActifs() 
 {
     int compteur = 0;
@@ -2200,7 +2188,8 @@ void listeComptesActifs()
     int retour;
     do {
         printf("\nAppuyez sur 0 pour revenir au menu principal: ");
-        if (scanf("%d", &retour) != 1) {
+        if (scanf("%d", &retour) != 1) 
+        {
             int ch;
             while ((ch = getchar()) != '\n' && ch != EOF);
             retour = -1;
@@ -2210,10 +2199,7 @@ void listeComptesActifs()
     system("cls");
     next_stage();
 }
-
-
 /************************ 18 Liste des compte bloquer !! ********************/
-
 void listeComptesBloques() 
 {
     int compteur = 0;
@@ -2258,7 +2244,6 @@ void listeComptesBloques()
 }
 /************************ Fin des fonction du menu !!!!!!! **************************/
 
-
 void Loading_screen () //ecran de chargement
 {
 printRaw("9"); Sleep(1000); printRaw("\b \b"); 
@@ -2290,7 +2275,7 @@ void printCenter(const char *format, ...)
     va_start(args, format);
 
     // Trois tabulations avant chaque affichage
-    printRaw("\t\t\t");
+    printRaw("\t\t\t\t");
 
     // Affiche le texte formaté avec les arguments
     vprintf(format, args);
